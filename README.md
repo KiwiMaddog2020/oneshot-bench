@@ -37,6 +37,10 @@ MPS per round, as recorded in TRAJECTORY.md:
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | MPS | 30 | 33 | 35 | 37.5 | 40 | 41.9 | 42.8 | 43.4 | 44.4 | 45.0 | 45.4 |
 
+![MPS by build round, rising from 30 at the seed to 45.4 at round 10 and
+flattening after round 5; the five judge seats span 7 points on the seed and
+under 1.5 points from round 5 on](figures/mps-curve.svg)
+
 Each number is the `round_mps` of a panel file in
 `runs/fable-5-ultra-2026-06-10/` (see "Reading the run record" below). Round 9
 includes a -0.5 human override after a hands-on session (HANDS_ON_FINDINGS.md).
@@ -98,7 +102,7 @@ Read every number above with these in mind.
   CI runs that command on every push and pull request
   (`.github/workflows/checks.yml`), along with `bin/check-records.py`, which
   checks that the JSON parses, that the frozen spec and run files match
-  `SHA256SUMS`, that NOISE.md is current, and that every TRAJECTORY.md score
+  `SHA256SUMS`, that NOISE.md and the curve are current, and that every TRAJECTORY.md score
   matches its panel file.
 
   For the manual route you need desktop Chrome (or another Chromium browser) and a network
@@ -141,14 +145,15 @@ HANDS_ON_FINDINGS.md and RUBRIC.md.
 - `FABLE5_ULTRA.md`: the Track 2 loop (rate, plan, build, verify, checkpoint).
   `LOOP.md`: an index to the v1, v2 and v3 loop rules across the run files.
 - `TRAJECTORY.md`: the round-by-round curve, one row per round. `NOISE.md`:
-  the judge-seat spread behind each paneled score (generated).
+  the judge-seat spread behind each paneled score; `figures/mps-curve.svg`:
+  the curve above (both generated).
 - `PROMPT_LEARNINGS.md`, `CAMPAIGN.md`, `HANDS_ON_FINDINGS.md`: what the marathon
   taught, the persistent plan, and the human play sessions that outranked the
   agents.
 - `game/`: the living single-file build. `game/tests/`: the deterministic suite,
   its feature ledger (`FEATURES.json`) and probe map (`PROBE_MAP.json`).
 - `bin/ultra-round.js`: the reference script for one round (not runnable here).
-  `bin/seat-spread.py` writes NOISE.md; `bin/check-records.py` runs the record
+  `bin/seat-spread.py` writes NOISE.md and the curve; `bin/check-records.py` runs the record
   checks. `game/tests/run-headless.cjs` runs the suite in headless Chromium.
 - `.github/workflows/checks.yml`: CI for the record checks and the suite.
 - `runs/`: archived artifacts, one folder per run, kept verbatim including the

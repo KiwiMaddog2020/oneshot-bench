@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Build NOISE.md: the per-round spread of the five judge seats.
+"""Build NOISE.md and figures/mps-curve.svg from the judge panel files.
 
-Reads every runs/<run>/round-N-panel.json that holds a per-seat panel and
-writes a table of each seat's score, the merged score of record, the range
-and the population standard deviation across seats. The numbers are copied
-from the panel files; nothing is re-scored.
+Reads every runs/<run>/round-N-panel.json and writes:
 
-    python3 bin/seat-spread.py            # rewrite NOISE.md
-    python3 bin/seat-spread.py --check    # exit 1 if NOISE.md is stale
+- NOISE.md: for each round with a per-seat panel, each seat's score, the
+  merged score, the range and the population standard deviation of the seats.
+- figures/mps-curve.svg: the merged score per round with the seat range
+  drawn as a bar, for the README.
+
+The numbers are copied from the panel files; nothing is re-scored.
+
+    python3 bin/seat-spread.py            # rewrite both files
+    python3 bin/seat-spread.py --check    # exit 1 if either is stale
 """
 
 from __future__ import annotations
@@ -26,6 +30,17 @@ SEATS = ["worldgen", "player", "rendering", "systems", "perf"]
 
 def fmt(x: float) -> str:
     return f"{x:.2f}".rstrip("0").rstrip(".")
+
+
+def merged_scores(run_dir: Path) -> dict[int, float]:
+    """Panel round -> merged MPS, for every complete panel file."""
+    out = {}
+    for path in run_dir.glob("round-*-panel.json"):
+        m = re.fullmatch(r"round-(\d+)-panel\.json", path.name)
+        if m:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            out[int(m.group(1))] = float(data["round_mps"])
+    return out
 
 
 def rows(run_dir: Path) -> list[dict]:
@@ -101,22 +116,102 @@ def render(table: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def render_svg(merged: dict[int, float], table: list[dict]) -> str:
+    """Line of merged MPS by build round, with the seat range as a bar."""
+    spread = {r["panel_round"]: (r["lo"], r["hi"]) for r in table}
+    rounds = sorted(merged)  # panel rounds; build round = panel round - 1
+    w, h = 640, 340
+    left, right, top, bottom = 56, 20, 36, 52
+    y_lo, y_hi = 25.0, 50.0
+    xs = (w - left - right) / (len(rounds) - 1)
+
+    def x(i: int) -> float:
+        return left + i * xs
+
+    def y(v: float) -> float:
+        return top + (y_hi - v) / (y_hi - y_lo) * (h - top - bottom)
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
+        f'width="{w}" height="{h}" role="img" font-family="sans-serif" font-size="12">',
+        "<title>MPS by build round, with the judge-seat range</title>",
+        f'<rect width="{w}" height="{h}" fill="#ffffff"/>',
+        f'<text x="{left}" y="20" font-size="14" fill="#222">'
+        "MPS by build round (dot: merged score; bar: range of the five judge seats)</text>",
+    ]
+    for v in range(int(y_lo), int(y_hi) + 1, 5):
+        out.append(
+            f'<line x1="{left}" x2="{w - right}" y1="{y(v):.1f}" y2="{y(v):.1f}" stroke="#e5e5e5"/>'
+        )
+        out.append(
+            f'<text x="{left - 8}" y="{y(v) + 4:.1f}" text-anchor="end" fill="#555">{v}</text>'
+        )
+    pts = []
+    for i, pr in enumerate(rounds):
+        label = "seed" if pr == 1 else str(pr - 1)
+        out.append(
+            f'<text x="{x(i):.1f}" y="{h - bottom + 18}" text-anchor="middle" fill="#555">{label}</text>'
+        )
+        if pr in spread:
+            lo, hi = spread[pr]
+            out.append(
+                f'<line x1="{x(i):.1f}" x2="{x(i):.1f}" y1="{y(hi):.1f}" y2="{y(lo):.1f}" '
+                'stroke="#8fb3d9" stroke-width="6" stroke-linecap="round"/>'
+            )
+        pts.append(f"{x(i):.1f},{y(merged[pr]):.1f}")
+    out.append(
+        f'<polyline points="{" ".join(pts)}" fill="none" stroke="#1f4e79" stroke-width="2"/>'
+    )
+    for i, pr in enumerate(rounds):
+        v = merged[pr]
+        out.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="4" fill="#1f4e79"/>')
+        # Upper left of each point is clear of the rising line and the bars;
+        # the seed's label goes lower right, away from the y-axis labels.
+        lx, ly, anchor = (
+            (x(i) + 9, y(v) + 16, "start") if i == 0 else (x(i) - 7, y(v) - 7, "end")
+        )
+        out.append(
+            f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" fill="#222">{fmt(v)}</text>'
+        )
+    out.append(
+        f'<text x="{(left + w - right) / 2:.0f}" y="{h - 12}" text-anchor="middle" fill="#555">'
+        "Build round (round 9 includes a -0.5 human override; round 10 was rated "
+        "by two raters, no seat panel)</text>"
+    )
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
-        "--check", action="store_true", help="fail if NOISE.md is out of date"
+        "--check", action="store_true", help="fail if either output is out of date"
     )
     args = ap.parse_args(argv)
-    text = render(rows(ROOT / "runs" / RUN))
-    target = ROOT / "NOISE.md"
+    run_dir = ROOT / "runs" / RUN
+    table = rows(run_dir)
+    outputs = {
+        ROOT / "NOISE.md": render(table),
+        ROOT / "figures" / "mps-curve.svg": render_svg(merged_scores(run_dir), table),
+    }
     if args.check:
-        if not target.exists() or target.read_text(encoding="utf-8") != text:
-            print("NOISE.md is stale; run python3 bin/seat-spread.py", file=sys.stderr)
+        stale = [
+            str(p.relative_to(ROOT))
+            for p, text in outputs.items()
+            if not p.exists() or p.read_text(encoding="utf-8") != text
+        ]
+        if stale:
+            print(
+                f"stale: {', '.join(stale)}; run python3 bin/seat-spread.py",
+                file=sys.stderr,
+            )
             return 1
-        print("NOISE.md is current")
+        print("NOISE.md and figures/mps-curve.svg are current")
         return 0
-    target.write_text(text, encoding="utf-8")
-    print(f"wrote {target.relative_to(ROOT)}")
+    for p, text in outputs.items():
+        p.parent.mkdir(exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+        print(f"wrote {p.relative_to(ROOT)}")
     return 0
 
 

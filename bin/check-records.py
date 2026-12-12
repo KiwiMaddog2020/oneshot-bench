@@ -5,7 +5,8 @@ Read-only. Exits 1 and prints each problem if any check fails:
 
 1. Every *.json file in the repo parses.
 2. SHA256SUMS matches the frozen spec and the archived run files.
-3. NOISE.md is what bin/seat-spread.py generates from the panel files.
+3. NOISE.md and figures/mps-curve.svg are what bin/seat-spread.py
+   generates from the panel files.
 4. Each scored row in TRAJECTORY.md has the MPS recorded in the matching
    panel file (TRAJECTORY round N is rated by round-(N+1)-panel.json).
 
@@ -85,7 +86,7 @@ def main() -> int:
     checks = [
         ("json parses", check_json),
         ("checksums", check_sums),
-        ("NOISE.md current", check_noise),
+        ("NOISE.md and curve current", check_noise),
         ("trajectory matches panels", check_trajectory),
     ]
     failed = False

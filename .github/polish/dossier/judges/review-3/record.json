@@ -1,0 +1,81 @@
+{
+  "snap": "review-3",
+  "area": "record",
+  "judge": "Polish rater, round 2",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_round2.md",
+  "rows": [
+    {
+      "id": "record.artifacts",
+      "quality": 90,
+      "vision": 0,
+      "why": "Polish craft 9.5, fit 8.5, weight 5. Every round's build and panel kept (runs/fable-5-ultra-2026-06-10/). SHA256SUMS now pins all 26 files under runs/ plus the frozen spec, and CI verifies them on every push (bin/check-records.py:43), along with a parse of every JSON file (bin/check-records.py:31). Matches the 'failures are the data' aim; accidental edits to the record now fail CI.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "SHA256SUMS",
+        "bin/check-records.py:43",
+        "bin/check-records.py:31"
+      ],
+      "v1": {
+        "complete": true,
+        "partial-explained": true
+      },
+      "checks": {
+        "html-closed": "pass",
+        "json-valid": "pass",
+        "pinned": "pass"
+      }
+    },
+    {
+      "id": "record.trajectory",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 4. One row per round with lanes, commit and panel notes (TRAJECTORY.md:7-21), and every scored row now matches its panel file under CI (bin/check-records.py:69). The projection-vs-realized column promised in FABLE5_ULTRA.md:62-64 is still absent (run record). Serves the curve claim directly.",
+      "next": "Run record; leave as is (projection).",
+      "confidence": "medium",
+      "evidence": [
+        "TRAJECTORY.md:7",
+        "bin/check-records.py:69"
+      ],
+      "v1": {
+        "rows": true,
+        "projection": false
+      }
+    },
+    {
+      "id": "record.traceability",
+      "quality": 68,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 7.0, weight 3. Commit hashes (TRAJECTORY.md:9-21) and runs/ultra/ still point to the private working repo, as the README says (README.md:76-79). What is published is now hash-pinned (SHA256SUMS) and each score is tied to its file by a CI check (bin/check-records.py:69). A reviewer who follows a hash now knows why it dangles.",
+      "next": "Owner call: publish per-round evidence (published).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:76",
+        "SHA256SUMS",
+        "bin/check-records.py:69"
+      ],
+      "v1": {
+        "noted": true,
+        "published": false
+      }
+    },
+    {
+      "id": "record.learnings",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 3. Learnings still cite their sources (PROMPT_LEARNINGS.md:18-39); the README now flags dated snapshots such as the round-9 list (README.md:112-113, PROMPT_LEARNINGS.md:104-107). CAMPAIGN.md stays dense shorthand. Rechecked at the round-2 head (b9fe7ef); unchanged. The stale snapshot no longer misleads.",
+      "next": "Hold.",
+      "confidence": "medium",
+      "evidence": [
+        "PROMPT_LEARNINGS.md:18",
+        "PROMPT_LEARNINGS.md:104",
+        "README.md:112"
+      ],
+      "v1": {
+        "cited": true,
+        "dated": true
+      }
+    }
+  ]
+}

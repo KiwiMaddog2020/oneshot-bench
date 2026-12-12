@@ -193,7 +193,14 @@
           "text": "README wording on round count, seed status and saturation matches the data"
         }
       ],
-      "craft": []
+      "craft": [],
+      "own": [
+        {
+          "id": "numbers-checked",
+          "text": "Recorded scores are machine-checked against their panel files",
+          "how": "code"
+        }
+      ]
     },
     "honesty.results-ledger": {
       "v1": [
@@ -229,6 +236,11 @@
         {
           "id": "json-valid",
           "text": "Every panel JSON parses",
+          "how": "code"
+        },
+        {
+          "id": "pinned",
+          "text": "Archived run files and the frozen spec are hash-pinned and verified on push",
           "how": "code"
         }
       ]

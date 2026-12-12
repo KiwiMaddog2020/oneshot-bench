@@ -9,6 +9,8 @@ Read-only. Exits 1 and prints each problem if any check fails:
    generates from the panel files.
 4. Each scored row in TRAJECTORY.md has the MPS recorded in the matching
    panel file (TRAJECTORY round N is rated by round-(N+1)-panel.json).
+5. Relative links in the guide pages point to files that exist, and their
+   #anchors to headings that exist.
 
     python3 bin/check-records.py
 """
@@ -82,12 +84,45 @@ def check_trajectory() -> list[str]:
     return bad
 
 
+LINKED_PAGES = ["README.md", "LOOP.md", "NOISE.md", "game/tests/README.md"]
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+def slug(heading: str) -> str:
+    """GitHub's heading anchor: lower case, punctuation dropped, spaces to -."""
+    text = re.sub(r"[^\w\- ]", "", heading.strip().lower())
+    return text.replace(" ", "-")
+
+
+def anchors(path: Path) -> set[str]:
+    text = path.read_text(encoding="utf-8")
+    return {slug(m.group(1)) for m in re.finditer(r"^#+\s+(.+)$", text, re.M)}
+
+
+def check_links() -> list[str]:
+    bad = []
+    for page in LINKED_PAGES:
+        src = ROOT / page
+        for m in LINK.finditer(src.read_text(encoding="utf-8")):
+            target = m.group(1)
+            if re.match(r"[a-z]+:", target):
+                continue  # external; not checked offline
+            name, _, frag = target.partition("#")
+            dest = (src.parent / name).resolve() if name else src
+            if not dest.exists():
+                bad.append(f"{page}: link to missing {name}")
+            elif frag and dest.suffix == ".md" and frag not in anchors(dest):
+                bad.append(f"{page}: no heading #{frag} in {dest.relative_to(ROOT)}")
+    return bad
+
+
 def main() -> int:
     checks = [
         ("json parses", check_json),
         ("checksums", check_sums),
         ("NOISE.md and curve current", check_noise),
         ("trajectory matches panels", check_trajectory),
+        ("guide links resolve", check_links),
     ]
     failed = False
     for name, fn in checks:

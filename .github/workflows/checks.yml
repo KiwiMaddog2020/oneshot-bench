@@ -34,7 +34,7 @@ jobs:
           node-version: "22"
       - name: Install Playwright and Chromium (CI only, nothing committed)
         run: |
-          npm install --no-save --no-package-lock playwright@1
+          npm install --no-save --no-package-lock playwright@1.66.0
           npx playwright install --with-deps chromium
       - name: Run the 71-assertion suite
         run: node game/tests/run-headless.cjs --timeout-ms 180000

@@ -1,0 +1,1002 @@
+{
+ "repo": "oneshot-bench",
+ "game": "oneshot-bench",
+ "title": "oneshot-bench",
+ "eyebrow": "Polish dossier",
+ "round": 1,
+ "bars": {
+  "overall": 85,
+  "floor": 7,
+  "w5": 8
+ },
+ "themes": [
+  {
+   "id": "docs",
+   "name": "Documentation and first read",
+   "why": "A reviewer opening the repo cold must learn what was measured, how, and how much to trust it in two minutes.",
+   "categories": [
+    {
+     "id": "readme-first",
+     "name": "README first screen",
+     "craft": 8.5,
+     "fit": 8.0,
+     "weight": 5,
+     "weight_why": "The portfolio links here; the README is what a hiring reviewer reads first.",
+     "craft_note": "Status line (README.md:12-14), the full curve with its panel-file source (README.md:31-44) and a seven-point limitations list (README.md:46-72) now sit above the run instructions. The curve is a table, not a plot, and comes after the two-track section.",
+     "fit_note": "A cold reader now gets what, status, result and caveats in one page; it is long for a first screen.",
+     "evidence": [
+      "README.md:12",
+      "README.md:31",
+      "README.md:46"
+     ],
+     "planned": "What it is, why, the full curve with its source, status, and a limitations list, all on the first screen.",
+     "v1": [
+      {
+       "id": "what-why",
+       "text": "First paragraph says what it is and why",
+       "met": true
+      },
+      {
+       "id": "curve",
+       "text": "Full round-by-round curve shown with its source files",
+       "met": true
+      },
+      {
+       "id": "limits",
+       "text": "A limitations section names n=1, self-rating, noise, the unofficial seed and the missing score of record",
+       "met": true
+      },
+      {
+       "id": "status",
+       "text": "Status line says the run is paused and 45.4 is not a score of record",
+       "met": true
+      }
+     ],
+     "next": "Hold; a small curve image is optional polish.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "layout-guide",
+     "name": "Repo map and reading order",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "Many top-level files; a map decides whether a stranger finds the data.",
+     "craft_note": "Layout now lists RESULTS.md, bin/, docs/ and the review folder (README.md:118-135), and a reading order follows the record key (README.md:115-116).",
+     "fit_note": "A stranger can find every top-level path and where to start.",
+     "evidence": [
+      "README.md:115",
+      "README.md:118",
+      "README.md:133"
+     ],
+     "planned": "Every top-level path described, with a short suggested reading order.",
+     "v1": [
+      {
+       "id": "all-paths",
+       "text": "Every top-level path, including docs/ and bin/, is described",
+       "met": true
+      },
+      {
+       "id": "order",
+       "text": "A suggested reading order for a first visit",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "medium"
+    },
+    {
+     "id": "run-instructions",
+     "name": "How to run the suite",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "The suite is the one reproducible part; if it cannot be run the claim of reproducibility is untested.",
+     "craft_note": "README states the browser, the one-time CDN fetch with its source line, where to read the result, and the fresh-page rule (README.md:87-91), next to the commands (README.md:80-85). Still not run in this pass: no browser on the rating machine.",
+     "fit_note": "A stranger knows what to expect before serving the build.",
+     "evidence": [
+      "README.md:80",
+      "README.md:87",
+      "game/index.html:273",
+      "game/tests/README.md:8"
+     ],
+     "planned": "Copy-paste steps that state the browser, the network need, where the result appears, and the expected output.",
+     "v1": [
+      {
+       "id": "commands",
+       "text": "Commands to serve the build and open the suite URL",
+       "met": true
+      },
+      {
+       "id": "prereqs",
+       "text": "README states the browser and the one-time CDN fetch, and how to read the result",
+       "met": true
+      }
+     ],
+     "next": "Run the suite on a real browser once and record the result (suite-green).",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "medium",
+     "own": [
+      {
+       "id": "suite-green",
+       "text": "Suite reports 71/71 and world_hash 911b6032 on a fresh page",
+       "how": "played",
+       "result": "na"
+      }
+     ]
+    },
+    {
+     "id": "writeup",
+     "name": "Published write-up",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "The write-up is the public face of the repo on the research-notes site.",
+     "craft_note": "Plain, careful prose that names n=1 (docs/index.md:36-41) and refuses to call 45.4 a result (docs/index.md:114-120). Title says ten rounds (docs/index.md:2) while the body says eleven rounds of revision reached 45.4 (docs/index.md:38,43); the data has a seed plus ten rated revision rounds (TRAJECTORY.md:9-19). The 5-9% vs 50-70% verification-cost figures (docs/index.md:73-76) have no link to their source file. Unchanged in this pass; the README now explains the round count (README.md:109-111) but the note's own wording is unchanged.",
+     "fit_note": "Serves the goal well for a general reader; the round-count wording is the one place a careful reviewer would stop.",
+     "evidence": [
+      "docs/index.md:2",
+      "docs/index.md:43",
+      "docs/index.md:73",
+      "README.md:109"
+     ],
+     "planned": "Every count and figure in the note matches the ledger and names its source.",
+     "v1": [
+      {
+       "id": "round-count",
+       "text": "Round count wording matches TRAJECTORY.md",
+       "met": false
+      },
+      {
+       "id": "cost-source",
+       "text": "Verification-cost figures point to runs/loop-efficiency-research.json",
+       "met": false
+      }
+     ],
+     "next": "Owner decision: the note is published and frozen for this pass; reword the round count (round-count) and add the source link (cost-source) on the site.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "naming",
+     "name": "Round and file numbering",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 2,
+     "weight_why": "Matters only when a reader cross-checks files; then it decides whether they can.",
+     "craft_note": "The README key maps build files to panel files with two worked examples, explains the partial file and the campaign's count (README.md:98-113). The files keep their offset names, as recorded.",
+     "fit_note": "A reviewer cross-checking a score now has the key on the main page.",
+     "evidence": [
+      "README.md:98",
+      "README.md:104",
+      "runs/fable-5-ultra-2026-06-10/round-1-panel.json"
+     ],
+     "planned": "A one-paragraph key maps each TRAJECTORY row to its build file and panel file.",
+     "v1": [
+      {
+       "id": "key",
+       "text": "README maps round-N-panel.json to the round N-1 build and explains the partial file",
+       "met": true
+      }
+     ],
+     "next": "Hold; renaming archived files would alter the record.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "method",
+   "name": "Benchmark design",
+   "why": "The frozen spec is the part that outlives this run; it must be precise and fair.",
+   "categories": [
+    {
+     "id": "rubric",
+     "name": "Scale and rubric",
+     "craft": 7.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "Every score in the repo is on this scale; a weak scale makes every number weak.",
+     "craft_note": "Anchor bands (RUBRIC.md:15-28), an explicit checklist formula MPS = 10 + 30 x P/122 capped at 43 (RUBRIC.md:32-36) that matches SCORECARD.md's 37/33/15 items (counted), and evidence rules (RUBRIC.md:49-55). Above 43 the credit is judged interpolation with weights 'roughly' set (RUBRIC.md:40-47), and the +/-3 open-dimension modifier is subjective. Unchanged in this pass (frozen spec).",
+     "fit_note": "Fits the aim of a scale that does not saturate; the judged upper band is where most of this run's scores sit.",
+     "evidence": [
+      "RUBRIC.md:15",
+      "RUBRIC.md:32",
+      "RUBRIC.md:40",
+      "SCORECARD.md:13"
+     ],
+     "planned": "Every band above 43 has item-level criteria as concrete as the checklist band.",
+     "v1": [
+      {
+       "id": "formula",
+       "text": "Checklist band formula is explicit and matches the scorecard counts",
+       "met": true
+      },
+      {
+       "id": "upper-band",
+       "text": "Bands above 43 have item-level criteria, not rough weights",
+       "met": false
+      }
+     ],
+     "next": "Rubric v2 work: item-level criteria for the systems bands (upper-band). Frozen in v1 by design.",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "high"
+    },
+    {
+     "id": "prompt",
+     "name": "Frozen prompt and provenance",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "The prompt defines Track 1; it matters, but this repo's run is Track 2.",
+     "craft_note": "Frozen with a version rule (PROMPT.md:3-6) and an honest provenance note on how it was forged and what was lost (PROMPT.md:8-13). Output contract is explicit (PROMPT.md:21-28). Unchanged in this pass (frozen spec).",
+     "fit_note": "Serves cross-model comparison; the provenance note is the kind of detail a reviewer trusts.",
+     "evidence": [
+      "PROMPT.md:3",
+      "PROMPT.md:8",
+      "PROMPT.md:21"
+     ],
+     "planned": "Frozen text, provenance, and a checksum so a rerun can prove it used the same prompt.",
+     "v1": [
+      {
+       "id": "frozen",
+       "text": "Version rule and provenance stated",
+       "met": true
+      },
+      {
+       "id": "checksum",
+       "text": "A published hash of the frozen prompt text",
+       "met": false
+      }
+     ],
+     "next": "Hold; a prompt hash is a v2 nicety (checksum).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "protocol",
+     "name": "Protocol and versioning",
+     "craft": 7.5,
+     "fit": 7.5,
+     "weight": 4,
+     "weight_why": "The protocol is what makes a second model's run comparable.",
+     "craft_note": "Track 1 steps are concrete (PROTOCOL.md:9-24) and era rules are explicit (PROTOCOL.md:34-38). Track 1 scoring is one human for ten minutes (PROTOCOL.md:18-20) with no second rater, and no Track 1 run is logged yet (RESULTS.md:6-7). Unchanged in this pass (frozen spec).",
+     "fit_note": "Fits the comparability goal on paper; untested until a second run exists.",
+     "evidence": [
+      "PROTOCOL.md:9",
+      "PROTOCOL.md:34",
+      "RESULTS.md:6"
+     ],
+     "planned": "Protocol run end to end at least once, with a second rater rule for Track 1.",
+     "v1": [
+      {
+       "id": "eras",
+       "text": "Versioning and era rules stated",
+       "met": true
+      },
+      {
+       "id": "second-rater",
+       "text": "Track 1 names a second rater or a tie rule",
+       "met": false
+      }
+     ],
+     "next": "Owner decision for Protocol v2 (second-rater).",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "loop",
+     "name": "Track 2 loop definition",
+     "craft": 7.0,
+     "fit": 7.5,
+     "weight": 4,
+     "weight_why": "The loop is the method the write-up says carries to the next model.",
+     "craft_note": "Loop steps and exit rules are explicit (FABLE5_ULTRA.md:24-47). The live rules are spread over three files: Loop v2 (FABLE5_ULTRA.md:49-77), v3 adoption (CAMPAIGN.md:94-110) and the test ratchet (game/tests/README.md:41-59). The evidence folder runs/ultra/round-N/ (FABLE5_ULTRA.md:26-27) is not in the repo. Unchanged in this pass (frozen spec).",
+     "fit_note": "A reviewer can follow v1 but has to assemble v2 and v3 from three places.",
+     "evidence": [
+      "FABLE5_ULTRA.md:24",
+      "FABLE5_ULTRA.md:49",
+      "CAMPAIGN.md:94",
+      "game/tests/README.md:41"
+     ],
+     "planned": "One current-rules page for the loop, with v1/v2/v3 changes dated.",
+     "v1": [
+      {
+       "id": "steps",
+       "text": "Loop steps and exit rule are written down",
+       "met": true
+      },
+      {
+       "id": "one-place",
+       "text": "Current loop rules in one place",
+       "met": false
+      }
+     ],
+     "next": "Write a short loop-rules index pointing to each version (one-place); kept for Round 2 because it touches spec wording.",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "honesty",
+   "name": "Rigor and honesty of claims",
+   "why": "A benchmark from one run is only worth what its caveats are worth; this is what an AI-lab reviewer checks first.",
+   "categories": [
+    {
+     "id": "sample-size",
+     "name": "Sample size and self-rating disclosure",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "n=1 and self-rating are the two facts that bound every conclusion.",
+     "craft_note": "n=1 and self-rating on the first screen (README.md:25-29) and a limitations list that says what the run cannot show: one task, one model, curve may not transfer (README.md:50-51).",
+     "fit_note": "The two bounding facts and their consequences are now stated where a reviewer reads first.",
+     "evidence": [
+      "README.md:25",
+      "README.md:50",
+      "docs/index.md:36"
+     ],
+     "planned": "The README says plainly what n=1 and self-rating rule out.",
+     "v1": [
+      {
+       "id": "stated",
+       "text": "n=1 and self-rating stated on the first screen",
+       "met": true
+      },
+      {
+       "id": "bounds",
+       "text": "README lists what the run cannot show",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high"
+    },
+    {
+     "id": "rater-independence",
+     "name": "Rater independence",
+     "craft": 5.5,
+     "fit": 6.5,
+     "weight": 4,
+     "weight_why": "Scores from raters of the same family as the builder can share its blind spots.",
+     "craft_note": "The rating design is unchanged: same-harness panels and probes (FABLE5_ULTRA.md:28-31), two human sessions (HANDS_ON_FINDINGS.md:3,20). The README now says so and why agreement is not accuracy (README.md:52-56).",
+     "fit_note": "Disclosed, so a reader can discount correctly; the scores still rest on one family of raters.",
+     "evidence": [
+      "README.md:52",
+      "FABLE5_ULTRA.md:28",
+      "HANDS_ON_FINDINGS.md:3"
+     ],
+     "planned": "At least one blind rating by a rater outside the loop, recorded next to the panel score.",
+     "v1": [
+      {
+       "id": "disclosed",
+       "text": "README says the raters share the builder's family and what that risks",
+       "met": true
+      },
+      {
+       "id": "independent",
+       "text": "One independent or human scorecard rating of a scored build",
+       "met": false
+      }
+     ],
+     "next": "Owner call: one independent or human scorecard rating of a scored build (independent).",
+     "cost": "L",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "noise",
+     "name": "Score noise and uncertainty",
+     "craft": 6.0,
+     "fit": 6.5,
+     "weight": 4,
+     "weight_why": "Late deltas are small; without noise bounds a reader cannot tell signal from wobble.",
+     "craft_note": "The README states the run's own ~0.3 MPS noise estimate with its source and reads the late deltas against it (README.md:57-60). The curve still has no per-round spread, though seat spreads exist in TRAJECTORY.md:15-17.",
+     "fit_note": "The plateau claim is now framed at the right strength; single steps still have no error bars.",
+     "evidence": [
+      "README.md:57",
+      "PROMPT_LEARNINGS.md:51",
+      "TRAJECTORY.md:15"
+     ],
+     "planned": "Each score shown with its seat spread, and the README states the noise estimate and its source.",
+     "v1": [
+      {
+       "id": "stated",
+       "text": "README states the ~0.3 noise estimate with its source",
+       "met": true
+      },
+      {
+       "id": "spreads",
+       "text": "Curve shown with per-round seat spread",
+       "met": false
+      }
+     ],
+     "next": "Add a per-round seat spread view in a new file (spreads).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "human-override",
+     "name": "Human checkpoint record",
+     "craft": 7.5,
+     "fit": 8.5,
+     "weight": 3,
+     "weight_why": "The human override is the run's most important finding; its record must be clear.",
+     "craft_note": "Both sessions are filed with severity and acceptance tests (HANDS_ON_FINDINGS.md:3-18, 27-48) and the override shows in the ledger (TRAJECTORY.md:18). The file is newest-first with two top-level headings (HANDS_ON_FINDINGS.md:1,20), which reads as two documents. Unchanged in this pass; the README now points to it (README.md:40-41).",
+     "fit_note": "Directly serves the note's Lesson 3.",
+     "evidence": [
+      "HANDS_ON_FINDINGS.md:1",
+      "HANDS_ON_FINDINGS.md:20",
+      "TRAJECTORY.md:18",
+      "README.md:40"
+     ],
+     "planned": "One dated session list with each finding's effect on the score.",
+     "v1": [
+      {
+       "id": "filed",
+       "text": "Each session filed with findings and acceptance tests",
+       "met": true
+      },
+      {
+       "id": "effect",
+       "text": "Each finding names its score effect",
+       "met": false
+      }
+     ],
+     "next": "Hold; the file is a run record (effect).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "claims-match",
+     "name": "Claims match the data",
+     "craft": 8.0,
+     "fit": 7.5,
+     "weight": 5,
+     "weight_why": "A reviewer who finds one overstated claim discounts the rest.",
+     "craft_note": "README now says ten rated rounds of revision and that round 11 was not rated (README.md:25-26, 42-43), calls the seed unofficial (README.md:61-63), and states non-saturation as a design aim (README.md:6-7). Scores still match the panel files. The published note still says 'Eleven rounds of revision reached 45.4' (docs/index.md:43); the README explains the count (README.md:109-111) but the note itself is unchanged.",
+     "fit_note": "The README is exact; one sentence on the published page still rounds up.",
+     "evidence": [
+      "README.md:6",
+      "README.md:25",
+      "README.md:61",
+      "README.md:109",
+      "docs/index.md:43"
+     ],
+     "planned": "Every README claim is worded exactly as the data supports.",
+     "v1": [
+      {
+       "id": "numbers",
+       "text": "Published scores match the panel files",
+       "met": true
+      },
+      {
+       "id": "wording",
+       "text": "README wording on round count, seed status and saturation matches the data",
+       "met": true
+      }
+     ],
+     "next": "Owner call: reword docs/index.md:43 to ten rounds of revision (see docs.writeup round-count).",
+     "cost": "S",
+     "round_target": "R2",
+     "confidence": "high"
+    },
+    {
+     "id": "results-ledger",
+     "name": "Results ledger",
+     "craft": 6.0,
+     "fit": 7.0,
+     "weight": 3,
+     "weight_why": "The protocol says the score of record lands here; an empty table needs a reason.",
+     "craft_note": "RESULTS.md is still empty (RESULTS.md:6-7); the README now says why on the first screen and in the limitations (README.md:12-14, 64-65) and describes the file in Layout (README.md:122).",
+     "fit_note": "The empty table no longer reads as missing work; there is still no score of record.",
+     "evidence": [
+      "RESULTS.md:6",
+      "README.md:12",
+      "README.md:64"
+     ],
+     "planned": "RESULTS.md holds the score of record, or the README says why it has none.",
+     "v1": [
+      {
+       "id": "explained",
+       "text": "README explains why RESULTS.md has no rows",
+       "met": true
+      },
+      {
+       "id": "recorded",
+       "text": "A score of record exists",
+       "met": false
+      }
+     ],
+     "next": "Owner call: run the rating-only panel for a score of record (recorded).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "name": "Run record and data",
+   "why": "The archived run is the evidence; it must be complete and checkable.",
+   "categories": [
+    {
+     "id": "artifacts",
+     "name": "Archived builds and panels",
+     "craft": 9.0,
+     "fit": 8.5,
+     "weight": 5,
+     "weight_why": "The run's failures and builds are the data the note rests on.",
+     "craft_note": "Every round's build and panel kept (runs/fable-5-ultra-2026-06-10/), all builds end in </html>, all JSON parses (rechecked at HEAD), and the README key now explains the partial file (README.md:106-108).",
+     "fit_note": "Matches the 'failures are the data' aim, now with a key.",
+     "evidence": [
+      "runs/fable-5-ultra-2026-06-10/round-0-seed.html",
+      "runs/fable-5-ultra-2026-06-10/round-10-panel-partial.json",
+      "README.md:106"
+     ],
+     "planned": "Complete archive with a key that says what each file is.",
+     "v1": [
+      {
+       "id": "complete",
+       "text": "A build and a panel file for every scored round",
+       "met": true
+      },
+      {
+       "id": "partial-explained",
+       "text": "The partial panel file is explained",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "high",
+     "own": [
+      {
+       "id": "html-closed",
+       "text": "Every archived build ends in </html>",
+       "how": "code",
+       "result": "pass"
+      },
+      {
+       "id": "json-valid",
+       "text": "Every panel JSON parses",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "trajectory",
+     "name": "Trajectory ledger",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 4,
+     "weight_why": "The curve is the headline result.",
+     "craft_note": "One row per round with lanes, commit and panel notes (TRAJECTORY.md:7-21). The projection-vs-realized column promised in FABLE5_ULTRA.md:62-64 and CAMPAIGN.md:82-83 is not there. Unchanged in this pass (run record).",
+     "fit_note": "Serves the curve claim directly.",
+     "evidence": [
+      "TRAJECTORY.md:7",
+      "FABLE5_ULTRA.md:62",
+      "CAMPAIGN.md:82"
+     ],
+     "planned": "Every promised column present and every row traceable to its panel.",
+     "v1": [
+      {
+       "id": "rows",
+       "text": "A row for every round with score and notes",
+       "met": true
+      },
+      {
+       "id": "projection",
+       "text": "Projection-vs-realized column present",
+       "met": false
+      }
+     ],
+     "next": "Run record; leave as is (projection).",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "traceability",
+     "name": "Traceability of references",
+     "craft": 6.0,
+     "fit": 7.0,
+     "weight": 3,
+     "weight_why": "A reviewer who follows a reference and hits nothing loses trust.",
+     "craft_note": "The references still do not resolve (commit hashes at TRAJECTORY.md:9-21; runs/ultra/ at FABLE5_ULTRA.md:26-27; rubrics/ at CAMPAIGN.md:101-102), but the README now says they belong to the private working repo and names what is published instead (README.md:69-72).",
+     "fit_note": "A reviewer who follows a hash now knows why it dangles.",
+     "evidence": [
+      "README.md:69",
+      "TRAJECTORY.md:9",
+      "FABLE5_ULTRA.md:26"
+     ],
+     "planned": "Every reference resolves, or the README says where it points and why it is absent.",
+     "v1": [
+      {
+       "id": "noted",
+       "text": "README says the commit hashes and evidence folders refer to the private working repo",
+       "met": true
+      },
+      {
+       "id": "published",
+       "text": "Per-round screenshots and console logs published",
+       "met": false
+      }
+     ],
+     "next": "Owner call: publish per-round evidence (published).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "learnings",
+     "name": "Learnings documents",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "The learnings are what the write-up claims carries forward.",
+     "craft_note": "Learnings still cite their sources (PROMPT_LEARNINGS.md:18-39); the README now flags dated snapshots such as the round-9 list (README.md:112-113, PROMPT_LEARNINGS.md:104-107). CAMPAIGN.md stays dense shorthand.",
+     "fit_note": "The stale snapshot no longer misleads.",
+     "evidence": [
+      "PROMPT_LEARNINGS.md:18",
+      "PROMPT_LEARNINGS.md:104",
+      "README.md:112"
+     ],
+     "planned": "Learnings cite sources and any dated snapshot is labelled as dated.",
+     "v1": [
+      {
+       "id": "cited",
+       "text": "Each learning cites its source",
+       "met": true
+      },
+      {
+       "id": "dated",
+       "text": "README notes that dated snapshots inside the run files are as of their date",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "name": "Game and test code",
+   "why": "The reproducible half of the benchmark lives here.",
+   "categories": [
+    {
+     "id": "suite",
+     "name": "Deterministic suite",
+     "craft": 8.0,
+     "fit": 8.0,
+     "weight": 5,
+     "weight_why": "It is the only part a stranger can rerun; the README leans on it.",
+     "craft_note": "71 ordered assertions (counted in game/tests/suite.js), FNV-1a world fingerprint (game/tests/suite.js:100), honest known boundaries (game/tests/README.md:79-94). node --check passes. Not run in this pass: no browser on the rating machine. Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result.",
+     "fit_note": "Serves the reproducibility claim; nothing runs it automatically.",
+     "evidence": [
+      "game/tests/suite.js:100",
+      "game/tests/README.md:79"
+     ],
+     "planned": "Suite runs green on every push in a headless browser and the result is published.",
+     "v1": [
+      {
+       "id": "assertions",
+       "text": "71 assertions with a world fingerprint",
+       "met": true
+      },
+      {
+       "id": "automated",
+       "text": "Suite runs automatically on push",
+       "met": false
+      }
+     ],
+     "next": "Add a headless CI run (automated); needs Playwright in CI, an owner call.",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "medium",
+     "own": [
+      {
+       "id": "syntax",
+       "text": "suite.js passes node --check",
+       "how": "code",
+       "result": "pass"
+      },
+      {
+       "id": "green",
+       "text": "Suite reports 71/71 on a fresh page",
+       "how": "played",
+       "result": "na"
+      }
+     ]
+    },
+    {
+     "id": "feature-ledger",
+     "name": "Feature ledger and probe map",
+     "craft": 8.0,
+     "fit": 7.5,
+     "weight": 3,
+     "weight_why": "Supports the test ratchet claim.",
+     "craft_note": "FEATURES.json has 142 entries, 92 suite-covered, with conventions in _meta (game/tests/FEATURES.json); PROBE_MAP.json has 15 areas and a quirks list (game/tests/PROBE_MAP.json). All 142 are marked passes, some on best-effort backfill (FEATURES.json _meta.conventions). Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result.",
+     "fit_note": "Fits; a reader may not know that passes on non-suite items rests on panel or human evidence.",
+     "evidence": [
+      "game/tests/FEATURES.json",
+      "game/tests/PROBE_MAP.json"
+     ],
+     "planned": "Each non-suite pass cites the panel or checkpoint that earned it.",
+     "v1": [
+      {
+       "id": "ledger",
+       "text": "Ledger with suite_covered and passes flags",
+       "met": true
+      },
+      {
+       "id": "cited-passes",
+       "text": "Non-suite passes cite their evidence file",
+       "met": false
+      }
+     ],
+     "next": "Hold; the ledger is append-only by its own rule (cited-passes).",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "medium"
+    },
+    {
+     "id": "game-build",
+     "name": "Game build code",
+     "craft": 6.0,
+     "fit": 8.0,
+     "weight": 3,
+     "weight_why": "The build is the benchmark's subject; its code style is the model's output.",
+     "craft_note": "Single 2152-line file with one 153 KB inline script that passes node --check; terse names and packed lines (game/index.html:900-910; 17 lines over 300 chars). Single-file is required by the contract (FABLE5_ULTRA.md:10-12). three.js loads from a CDN without an integrity hash (game/index.html:273). Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result.",
+     "fit_note": "Fits the benchmark: it is the artifact being measured, not a product.",
+     "evidence": [
+      "game/index.html:273",
+      "game/index.html:900",
+      "FABLE5_ULTRA.md:10"
+     ],
+     "planned": "Readable section headers and a pinned, integrity-checked dependency, without changing behaviour.",
+     "v1": [
+      {
+       "id": "parses",
+       "text": "Inline script parses",
+       "met": true
+      },
+      {
+       "id": "sri",
+       "text": "CDN script pinned with an integrity hash",
+       "met": false
+      }
+     ],
+     "next": "Leave the measured artifact alone; changing it moves the benchmark (sri).",
+     "cost": "M",
+     "round_target": "deferred",
+     "confidence": "medium",
+     "own": [
+      {
+       "id": "syntax",
+       "text": "Inline script passes node --check",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "ultra-script",
+     "name": "Reference orchestration script",
+     "craft": 6.5,
+     "fit": 7.0,
+     "weight": 2,
+     "weight_why": "Shows the loop's shape; not meant to run.",
+     "craft_note": "Honest header says it will not run and why (bin/ultra-round.js:1-15); server id redacted (bin/ultra-round.js:34). It has a top-level return (bin/ultra-round.js:244), so node --check fails as a module; expected given the harness wraps it, but not stated. Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result.",
+     "fit_note": "Fits the 'methodology, not a tool' framing (README.md:38-41).",
+     "evidence": [
+      "bin/ultra-round.js:1",
+      "bin/ultra-round.js:244",
+      "README.md:38"
+     ],
+     "planned": "Header also says the file body runs inside a harness function.",
+     "v1": [
+      {
+       "id": "header",
+       "text": "Header states it is reference only",
+       "met": true
+      },
+      {
+       "id": "wrapped",
+       "text": "Header notes the body is a harness function body",
+       "met": false
+      }
+     ],
+     "next": "Published verbatim; leave as is (wrapped).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "id": "ops",
+   "name": "Repo hygiene and operations",
+   "why": "Small signals a reviewer notices: checks, ignores, privacy, licence.",
+   "categories": [
+    {
+     "id": "ci",
+     "name": "Automated checks",
+     "craft": 2.0,
+     "fit": 4.0,
+     "weight": 3,
+     "weight_why": "Without CI the 71/71 claim is only as fresh as its last manual run.",
+     "craft_note": "No .github/workflows at BASE; no lint or test config. The suite needs a real browser (game/tests/README.md:10-13). Still no workflow at HEAD.",
+     "fit_note": "A benchmark that sells a deterministic suite would be expected to run it on push.",
+     "evidence": [
+      "game/tests/README.md:10"
+     ],
+     "planned": "A workflow runs the suite headless and fails on any red assertion.",
+     "v1": [
+      {
+       "id": "workflow",
+       "text": "A CI workflow runs on push and pull request",
+       "met": false
+      },
+      {
+       "id": "suite-in-ci",
+       "text": "The suite runs in that workflow",
+       "met": false
+      }
+     ],
+     "next": "Owner call: a headless workflow needs Playwright installed in CI (workflow, suite-in-ci).",
+     "cost": "M",
+     "round_target": "R2",
+     "confidence": "medium"
+    },
+    {
+     "id": "hygiene",
+     "name": "Repo hygiene",
+     "craft": 8.5,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "Minor, but strays read as unfinished.",
+     "craft_note": "runs/.gitkeep removed; .gitignore now covers local Jekyll output of docs/ and OS files (.gitignore:4-10).",
+     "fit_note": "Small signal, now clean.",
+     "evidence": [
+      ".gitignore:4"
+     ],
+     "planned": "No placeholder files in populated folders; ignores cover local build output.",
+     "v1": [
+      {
+       "id": "no-stray",
+       "text": "No placeholder in a populated folder",
+       "met": true
+      },
+      {
+       "id": "ignores",
+       "text": "Ignores cover Jekyll output and OS files",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "medium"
+    },
+    {
+     "id": "privacy",
+     "name": "Privacy and public safety",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 4,
+     "weight_why": "Public repo on a personal portfolio; nothing private may leak.",
+     "craft_note": "No secrets, home paths or employer references found by grep across the tree; the live server id is redacted (bin/ultra-round.js:34). The note carries a contact address on purpose (docs/index.md:19, marked allowlisted). Grep rerun at HEAD over the tree and the new review files: clean apart from the deliberate contact line.",
+     "fit_note": "Fits; the public contact is the owner's choice.",
+     "evidence": [
+      "bin/ultra-round.js:34",
+      "docs/index.md:19"
+     ],
+     "planned": "Nothing private in the tree, and any public contact is a deliberate choice.",
+     "v1": [
+      {
+       "id": "clean",
+       "text": "No secrets or private paths in the tree",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "high",
+     "own": [
+      {
+       "id": "grep-clean",
+       "text": "Grep for keys, home paths and employer names is clean",
+       "how": "code",
+       "result": "pass"
+      }
+     ]
+    },
+    {
+     "id": "license-meta",
+     "name": "Licence and repo metadata",
+     "craft": 8.5,
+     "fit": 8.5,
+     "weight": 2,
+     "weight_why": "Lets a reader reuse the work; low effort to get right.",
+     "craft_note": "MIT LICENSE (LICENSE:1-3) named in README.md:137-139; the repo description 'Ten rounds of an agent improving one game' now agrees with the README's ten rated rounds of revision (README.md:25-26).",
+     "fit_note": "Consistent.",
+     "evidence": [
+      "LICENSE",
+      "README.md:25"
+     ],
+     "planned": "Licence, description, topics and homepage all consistent.",
+     "v1": [
+      {
+       "id": "license",
+       "text": "Licence file and README mention agree",
+       "met": true
+      },
+      {
+       "id": "desc-match",
+       "text": "Repo description matches the README's round count",
+       "met": true
+      }
+     ],
+     "next": "Hold.",
+     "cost": "S",
+     "round_target": "R1",
+     "confidence": "medium"
+    },
+    {
+     "id": "site-build",
+     "name": "Published site build",
+     "craft": 7.5,
+     "fit": 8.0,
+     "weight": 2,
+     "weight_why": "The note renders from docs/; a broken build breaks the public face.",
+     "craft_note": "Jekyll config with standard plugins (docs/_config.yml:1-9) and a layout that pulls its stylesheet from the hub site (docs/_layouts/default.html:35-39), so the note depends on another repo. Not rendered in this pass. Unchanged; docs/ untouched in this pass.",
+     "fit_note": "Fits; the cross-repo stylesheet is a deliberate shared design.",
+     "evidence": [
+      "docs/_config.yml:1",
+      "docs/_layouts/default.html:35"
+     ],
+     "planned": "Site builds from docs/ alone or the dependency is documented.",
+     "v1": [
+      {
+       "id": "documented",
+       "text": "Cross-repo stylesheet dependency documented",
+       "met": true
+      },
+      {
+       "id": "rendered",
+       "text": "Site render verified after this change",
+       "met": false
+      }
+     ],
+     "next": "Nothing in this pass touches docs/ (rendered stays unverified here).",
+     "cost": "S",
+     "round_target": "deferred",
+     "confidence": "medium"
+    }
+   ]
+  }
+ ]
+}

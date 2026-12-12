@@ -1,0 +1,100 @@
+{
+  "snap": "review-2",
+  "area": "docs",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.0, weight 5. Status line (README.md:12-14), the full curve with its panel-file source (README.md:31-44) and a seven-point limitations list (README.md:46-72) now sit above the run instructions. The curve is a table, not a plot, and comes after the two-track section. A cold reader now gets what, status, result and caveats in one page; it is long for a first screen.",
+      "next": "Hold; a small curve image is optional polish.",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:12",
+        "README.md:31",
+        "README.md:46"
+      ],
+      "v1": {
+        "what-why": true,
+        "curve": true,
+        "limits": true,
+        "status": true
+      }
+    },
+    {
+      "id": "docs.layout-guide",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 3. Layout now lists RESULTS.md, bin/, docs/ and the review folder (README.md:118-135), and a reading order follows the record key (README.md:115-116). A stranger can find every top-level path and where to start.",
+      "next": "Hold.",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:115",
+        "README.md:118",
+        "README.md:133"
+      ],
+      "v1": {
+        "all-paths": true,
+        "order": true
+      }
+    },
+    {
+      "id": "docs.run-instructions",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 4. README states the browser, the one-time CDN fetch with its source line, where to read the result, and the fresh-page rule (README.md:87-91), next to the commands (README.md:80-85). Still not run in this pass: no browser on the rating machine. A stranger knows what to expect before serving the build.",
+      "next": "Run the suite on a real browser once and record the result (suite-green).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:80",
+        "README.md:87",
+        "game/index.html:273",
+        "game/tests/README.md:8"
+      ],
+      "v1": {
+        "commands": true,
+        "prereqs": true
+      },
+      "checks": {
+        "suite-green": "na"
+      }
+    },
+    {
+      "id": "docs.writeup",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. Plain, careful prose that names n=1 (docs/index.md:36-41) and refuses to call 45.4 a result (docs/index.md:114-120). Title says ten rounds (docs/index.md:2) while the body says eleven rounds of revision reached 45.4 (docs/index.md:38,43); the data has a seed plus ten rated revision rounds (TRAJECTORY.md:9-19). The 5-9% vs 50-70% verification-cost figures (docs/index.md:73-76) have no link to their source file. Unchanged in this pass; the README now explains the round count (README.md:109-111) but the note's own wording is unchanged. Serves the goal well for a general reader; the round-count wording is the one place a careful reviewer would stop.",
+      "next": "Owner decision: the note is published and frozen for this pass; reword the round count (round-count) and add the source link (cost-source) on the site.",
+      "confidence": "medium",
+      "evidence": [
+        "docs/index.md:2",
+        "docs/index.md:43",
+        "docs/index.md:73",
+        "README.md:109"
+      ],
+      "v1": {
+        "round-count": false,
+        "cost-source": false
+      }
+    },
+    {
+      "id": "docs.naming",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 2. The README key maps build files to panel files with two worked examples, explains the partial file and the campaign's count (README.md:98-113). The files keep their offset names, as recorded. A reviewer cross-checking a score now has the key on the main page.",
+      "next": "Hold; renaming archived files would alter the record.",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:98",
+        "README.md:104",
+        "runs/fable-5-ultra-2026-06-10/round-1-panel.json"
+      ],
+      "v1": {
+        "key": true
+      }
+    }
+  ]
+}

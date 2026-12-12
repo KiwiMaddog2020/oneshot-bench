@@ -3,7 +3,7 @@
  "game": "oneshot-bench",
  "title": "oneshot-bench",
  "eyebrow": "Polish dossier",
- "updated": "2026-12-12T04:04Z",
+ "updated": "2026-12-12T04:06Z",
  "boards": [],
  "review": {
   "snapshots": [
@@ -14,6 +14,14 @@
     "sha": "a1de7d8ca06f770b9e61408a1c348b92243a4ff8",
     "judges": "Polish rater",
     "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+   },
+   {
+    "id": "review-2",
+    "date": "2026-12-12",
+    "label": "Polish round 1",
+    "sha": "63ee3d9c78b3856d7a6cad8ad398f4c004a325c9",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
    }
   ],
   "weights": {
@@ -100,6 +108,31 @@
          "status": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0033",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.0, weight 5. Status line (README.md:12-14), the full curve with its panel-file source (README.md:31-44) and a seven-point limitations list (README.md:46-72) now sit above the run instructions. The curve is a table, not a plot, and comes after the two-track section. A cold reader now gets what, status, result and caveats in one page; it is long for a first screen.",
+        "next": "Hold; a small curve image is optional polish.",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:12",
+         "README.md:31",
+         "README.md:46"
+        ],
+        "v1": {
+         "what-why": true,
+         "curve": true,
+         "limits": true,
+         "status": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -151,6 +184,29 @@
          "order": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0034",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 3. Layout now lists RESULTS.md, bin/, docs/ and the review folder (README.md:118-135), and a reading order follows the record key (README.md:115-116). A stranger can find every top-level path and where to start.",
+        "next": "Hold.",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:115",
+         "README.md:118",
+         "README.md:133"
+        ],
+        "v1": {
+         "all-paths": true,
+         "order": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -198,6 +254,33 @@
          "suite-green": "na"
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0035",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 8.0, weight 4. README states the browser, the one-time CDN fetch with its source line, where to read the result, and the fresh-page rule (README.md:87-91), next to the commands (README.md:80-85). Still not run in this pass: no browser on the rating machine. A stranger knows what to expect before serving the build.",
+        "next": "Run the suite on a real browser once and record the result (suite-green).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:80",
+         "README.md:87",
+         "game/index.html:273",
+         "game/tests/README.md:8"
+        ],
+        "v1": {
+         "commands": true,
+         "prereqs": true
+        },
+        "checks": {
+         "suite-green": "na"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -249,6 +332,30 @@
          "cost-source": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0036",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 0,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. Plain, careful prose that names n=1 (docs/index.md:36-41) and refuses to call 45.4 a result (docs/index.md:114-120). Title says ten rounds (docs/index.md:2) while the body says eleven rounds of revision reached 45.4 (docs/index.md:38,43); the data has a seed plus ten rated revision rounds (TRAJECTORY.md:9-19). The 5-9% vs 50-70% verification-cost figures (docs/index.md:73-76) have no link to their source file. Unchanged in this pass; the README now explains the round count (README.md:109-111) but the note's own wording is unchanged. Serves the goal well for a general reader; the round-count wording is the one place a careful reviewer would stop.",
+        "next": "Owner decision: the note is published and frozen for this pass; reword the round count (round-count) and add the source link (cost-source) on the site.",
+        "confidence": "medium",
+        "evidence": [
+         "docs/index.md:2",
+         "docs/index.md:43",
+         "docs/index.md:73",
+         "README.md:109"
+        ],
+        "v1": {
+         "round-count": false,
+         "cost-source": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -292,6 +399,28 @@
          "key": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0037",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 100,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. The README key maps build files to panel files with two worked examples, explains the partial file and the campaign's count (README.md:98-113). The files keep their offset names, as recorded. A reviewer cross-checking a score now has the key on the main page.",
+        "next": "Hold; renaming archived files would alter the record.",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:98",
+         "README.md:104",
+         "runs/fable-5-ultra-2026-06-10/round-1-panel.json"
+        ],
+        "v1": {
+         "key": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -341,6 +470,30 @@
          "upper-band": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0044",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.5, weight 5. Anchor bands (RUBRIC.md:15-28), an explicit checklist formula MPS = 10 + 30 x P/122 capped at 43 (RUBRIC.md:32-36) that matches SCORECARD.md's 37/33/15 items (counted), and evidence rules (RUBRIC.md:49-55). Above 43 the credit is judged interpolation with weights 'roughly' set (RUBRIC.md:40-47), and the +/-3 open-dimension modifier is subjective. Unchanged in this pass (frozen spec). Fits the aim of a scale that does not saturate; the judged upper band is where most of this run's scores sit.",
+        "next": "Rubric v2 work: item-level criteria for the systems bands (upper-band). Frozen in v1 by design.",
+        "confidence": "high",
+        "evidence": [
+         "RUBRIC.md:15",
+         "RUBRIC.md:32",
+         "RUBRIC.md:40",
+         "SCORECARD.md:13"
+        ],
+        "v1": {
+         "formula": true,
+         "upper-band": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -385,6 +538,29 @@
          "checksum": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0045",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. Frozen with a version rule (PROMPT.md:3-6) and an honest provenance note on how it was forged and what was lost (PROMPT.md:8-13). Output contract is explicit (PROMPT.md:21-28). Unchanged in this pass (frozen spec). Serves cross-model comparison; the provenance note is the kind of detail a reviewer trusts.",
+        "next": "Hold; a prompt hash is a v2 nicety (checksum).",
+        "confidence": "medium",
+        "evidence": [
+         "PROMPT.md:3",
+         "PROMPT.md:8",
+         "PROMPT.md:21"
+        ],
+        "v1": {
+         "frozen": true,
+         "checksum": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -429,6 +605,29 @@
          "second-rater": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0046",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 7.5, weight 4. Track 1 steps are concrete (PROTOCOL.md:9-24) and era rules are explicit (PROTOCOL.md:34-38). Track 1 scoring is one human for ten minutes (PROTOCOL.md:18-20) with no second rater, and no Track 1 run is logged yet (RESULTS.md:6-7). Unchanged in this pass (frozen spec). Fits the comparability goal on paper; untested until a second run exists.",
+        "next": "Owner decision for Protocol v2 (second-rater).",
+        "confidence": "medium",
+        "evidence": [
+         "PROTOCOL.md:9",
+         "PROTOCOL.md:34",
+         "RESULTS.md:6"
+        ],
+        "v1": {
+         "eras": true,
+         "second-rater": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -474,6 +673,30 @@
          "one-place": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0047",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.5, weight 4. Loop steps and exit rules are explicit (FABLE5_ULTRA.md:24-47). The live rules are spread over three files: Loop v2 (FABLE5_ULTRA.md:49-77), v3 adoption (CAMPAIGN.md:94-110) and the test ratchet (game/tests/README.md:41-59). The evidence folder runs/ultra/round-N/ (FABLE5_ULTRA.md:26-27) is not in the repo. Unchanged in this pass (frozen spec). A reviewer can follow v1 but has to assemble v2 and v3 from three places.",
+        "next": "Write a short loop-rules index pointing to each version (one-place); kept for Round 2 because it touches spec wording.",
+        "confidence": "medium",
+        "evidence": [
+         "FABLE5_ULTRA.md:24",
+         "FABLE5_ULTRA.md:49",
+         "CAMPAIGN.md:94",
+         "game/tests/README.md:41"
+        ],
+        "v1": {
+         "steps": true,
+         "one-place": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -525,6 +748,29 @@
          "bounds": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0038",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. n=1 and self-rating on the first screen (README.md:25-29) and a limitations list that says what the run cannot show: one task, one model, curve may not transfer (README.md:50-51). The two bounding facts and their consequences are now stated where a reviewer reads first.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:25",
+         "README.md:50",
+         "docs/index.md:36"
+        ],
+        "v1": {
+         "stated": true,
+         "bounds": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -570,6 +816,29 @@
          "independent": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0039",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 60,
+        "vision": 50,
+        "why": "Polish craft 5.5, fit 6.5, weight 4. The rating design is unchanged: same-harness panels and probes (FABLE5_ULTRA.md:28-31), two human sessions (HANDS_ON_FINDINGS.md:3,20). The README now says so and why agreement is not accuracy (README.md:52-56). Disclosed, so a reader can discount correctly; the scores still rest on one family of raters.",
+        "next": "Owner call: one independent or human scorecard rating of a scored build (independent).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:52",
+         "FABLE5_ULTRA.md:28",
+         "HANDS_ON_FINDINGS.md:3"
+        ],
+        "v1": {
+         "disclosed": true,
+         "independent": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -614,6 +883,29 @@
          "spreads": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0040",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 63,
+        "vision": 50,
+        "why": "Polish craft 6.0, fit 6.5, weight 4. The README states the run's own ~0.3 MPS noise estimate with its source and reads the late deltas against it (README.md:57-60). The curve still has no per-round spread, though seat spreads exist in TRAJECTORY.md:15-17. The plateau claim is now framed at the right strength; single steps still have no error bars.",
+        "next": "Add a per-round seat spread view in a new file (spreads).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:57",
+         "PROMPT_LEARNINGS.md:51",
+         "TRAJECTORY.md:15"
+        ],
+        "v1": {
+         "stated": true,
+         "spreads": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -658,6 +950,30 @@
          "effect": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0041",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.5, weight 3. Both sessions are filed with severity and acceptance tests (HANDS_ON_FINDINGS.md:3-18, 27-48) and the override shows in the ledger (TRAJECTORY.md:18). The file is newest-first with two top-level headings (HANDS_ON_FINDINGS.md:1,20), which reads as two documents. Unchanged in this pass; the README now points to it (README.md:40-41). Directly serves the note's Lesson 3.",
+        "next": "Hold; the file is a run record (effect).",
+        "confidence": "medium",
+        "evidence": [
+         "HANDS_ON_FINDINGS.md:1",
+         "HANDS_ON_FINDINGS.md:20",
+         "TRAJECTORY.md:18",
+         "README.md:40"
+        ],
+        "v1": {
+         "filed": true,
+         "effect": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -703,6 +1019,31 @@
          "wording": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0042",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 100,
+        "why": "Polish craft 8.0, fit 7.5, weight 5. README now says ten rated rounds of revision and that round 11 was not rated (README.md:25-26, 42-43), calls the seed unofficial (README.md:61-63), and states non-saturation as a design aim (README.md:6-7). Scores still match the panel files. The published note still says 'Eleven rounds of revision reached 45.4' (docs/index.md:43); the README explains the count (README.md:109-111) but the note itself is unchanged. The README is exact; one sentence on the published page still rounds up.",
+        "next": "Owner call: reword docs/index.md:43 to ten rounds of revision (see docs.writeup round-count).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:6",
+         "README.md:25",
+         "README.md:61",
+         "README.md:109",
+         "docs/index.md:43"
+        ],
+        "v1": {
+         "numbers": true,
+         "wording": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -746,6 +1087,29 @@
          "recorded": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0043",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 65,
+        "vision": 50,
+        "why": "Polish craft 6.0, fit 7.0, weight 3. RESULTS.md is still empty (RESULTS.md:6-7); the README now says why on the first screen and in the limitations (README.md:12-14, 64-65) and describes the file in Layout (README.md:122). The empty table no longer reads as missing work; there is still no score of record.",
+        "next": "Owner call: run the rating-only panel for a score of record (recorded).",
+        "confidence": "medium",
+        "evidence": [
+         "RESULTS.md:6",
+         "README.md:12",
+         "README.md:64"
+        ],
+        "v1": {
+         "explained": true,
+         "recorded": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -803,6 +1167,33 @@
          "json-valid": "pass"
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0053",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 88,
+        "vision": 100,
+        "why": "Polish craft 9.0, fit 8.5, weight 5. Every round's build and panel kept (runs/fable-5-ultra-2026-06-10/), all builds end in </html>, all JSON parses (rechecked at HEAD), and the README key now explains the partial file (README.md:106-108). Matches the 'failures are the data' aim, now with a key.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "runs/fable-5-ultra-2026-06-10/round-0-seed.html",
+         "runs/fable-5-ultra-2026-06-10/round-10-panel-partial.json",
+         "README.md:106"
+        ],
+        "v1": {
+         "complete": true,
+         "partial-explained": true
+        },
+        "checks": {
+         "html-closed": "pass",
+         "json-valid": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -858,6 +1249,29 @@
          "projection": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0054",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. One row per round with lanes, commit and panel notes (TRAJECTORY.md:7-21). The projection-vs-realized column promised in FABLE5_ULTRA.md:62-64 and CAMPAIGN.md:82-83 is not there. Unchanged in this pass (run record). Serves the curve claim directly.",
+        "next": "Run record; leave as is (projection).",
+        "confidence": "medium",
+        "evidence": [
+         "TRAJECTORY.md:7",
+         "FABLE5_ULTRA.md:62",
+         "CAMPAIGN.md:82"
+        ],
+        "v1": {
+         "rows": true,
+         "projection": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -902,6 +1316,29 @@
          "published": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0055",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 65,
+        "vision": 50,
+        "why": "Polish craft 6.0, fit 7.0, weight 3. The references still do not resolve (commit hashes at TRAJECTORY.md:9-21; runs/ultra/ at FABLE5_ULTRA.md:26-27; rubrics/ at CAMPAIGN.md:101-102), but the README now says they belong to the private working repo and names what is published instead (README.md:69-72). A reviewer who follows a hash now knows why it dangles.",
+        "next": "Owner call: publish per-round evidence (published).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:69",
+         "TRAJECTORY.md:9",
+         "FABLE5_ULTRA.md:26"
+        ],
+        "v1": {
+         "noted": true,
+         "published": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -946,6 +1383,29 @@
          "dated": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0056",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 100,
+        "why": "Polish craft 7.5, fit 8.0, weight 3. Learnings still cite their sources (PROMPT_LEARNINGS.md:18-39); the README now flags dated snapshots such as the round-9 list (README.md:112-113, PROMPT_LEARNINGS.md:104-107). CAMPAIGN.md stays dense shorthand. The stale snapshot no longer misleads.",
+        "next": "Hold.",
+        "confidence": "medium",
+        "evidence": [
+         "PROMPT_LEARNINGS.md:18",
+         "PROMPT_LEARNINGS.md:104",
+         "README.md:112"
+        ],
+        "v1": {
+         "cited": true,
+         "dated": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1001,6 +1461,32 @@
          "green": "na"
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0029",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 5. 71 ordered assertions (counted in game/tests/suite.js), FNV-1a world fingerprint (game/tests/suite.js:100), honest known boundaries (game/tests/README.md:79-94). node --check passes. Not run in this pass: no browser on the rating machine. Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result. Serves the reproducibility claim; nothing runs it automatically.",
+        "next": "Add a headless CI run (automated); needs Playwright in CI, an owner call.",
+        "confidence": "medium",
+        "evidence": [
+         "game/tests/suite.js:100",
+         "game/tests/README.md:79"
+        ],
+        "v1": {
+         "assertions": true,
+         "automated": false
+        },
+        "checks": {
+         "syntax": "pass",
+         "green": "na"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1055,6 +1541,28 @@
          "cited-passes": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0030",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 7.5, weight 3. FEATURES.json has 142 entries, 92 suite-covered, with conventions in _meta (game/tests/FEATURES.json); PROBE_MAP.json has 15 areas and a quirks list (game/tests/PROBE_MAP.json). All 142 are marked passes, some on best-effort backfill (FEATURES.json _meta.conventions). Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result. Fits; a reader may not know that passes on non-suite items rests on panel or human evidence.",
+        "next": "Hold; the ledger is append-only by its own rule (cited-passes).",
+        "confidence": "medium",
+        "evidence": [
+         "game/tests/FEATURES.json",
+         "game/tests/PROBE_MAP.json"
+        ],
+        "v1": {
+         "ledger": true,
+         "cited-passes": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1102,6 +1610,32 @@
          "syntax": "pass"
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0031",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 6.0, fit 8.0, weight 3. Single 2152-line file with one 153 KB inline script that passes node --check; terse names and packed lines (game/index.html:900-910; 17 lines over 300 chars). Single-file is required by the contract (FABLE5_ULTRA.md:10-12). three.js loads from a CDN without an integrity hash (game/index.html:273). Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result. Fits the benchmark: it is the artifact being measured, not a product.",
+        "next": "Leave the measured artifact alone; changing it moves the benchmark (sri).",
+        "confidence": "medium",
+        "evidence": [
+         "game/index.html:273",
+         "game/index.html:900",
+         "FABLE5_ULTRA.md:10"
+        ],
+        "v1": {
+         "parses": true,
+         "sri": false
+        },
+        "checks": {
+         "syntax": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1152,6 +1686,29 @@
          "wrapped": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0032",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 68,
+        "vision": 50,
+        "why": "Polish craft 6.5, fit 7.0, weight 2. Honest header says it will not run and why (bin/ultra-round.js:1-15); server id redacted (bin/ultra-round.js:34). It has a top-level return (bin/ultra-round.js:244), so node --check fails as a module; expected given the harness wraps it, but not stated. Unchanged in this pass; node --check and JSON checks rerun at HEAD with the same result. Fits the 'methodology, not a tool' framing (README.md:38-41).",
+        "next": "Published verbatim; leave as is (wrapped).",
+        "confidence": "medium",
+        "evidence": [
+         "bin/ultra-round.js:1",
+         "bin/ultra-round.js:244",
+         "README.md:38"
+        ],
+        "v1": {
+         "header": true,
+         "wrapped": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1202,6 +1759,27 @@
          "suite-in-ci": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0048",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 30,
+        "vision": 0,
+        "why": "Polish craft 2.0, fit 4.0, weight 3. No .github/workflows at BASE; no lint or test config. The suite needs a real browser (game/tests/README.md:10-13). Still no workflow at HEAD. A benchmark that sells a deterministic suite would be expected to run it on push.",
+        "next": "Owner call: a headless workflow needs Playwright installed in CI (workflow, suite-in-ci).",
+        "confidence": "medium",
+        "evidence": [
+         "game/tests/README.md:10"
+        ],
+        "v1": {
+         "workflow": false,
+         "suite-in-ci": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1245,6 +1823,27 @@
          "ignores": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0049",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 83,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.0, weight 2. runs/.gitkeep removed; .gitignore now covers local Jekyll output of docs/ and OS files (.gitignore:4-10). Small signal, now clean.",
+        "next": "Hold.",
+        "confidence": "medium",
+        "evidence": [
+         ".gitignore:4"
+        ],
+        "v1": {
+         "no-stray": true,
+         "ignores": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1290,6 +1889,30 @@
          "grep-clean": "pass"
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0050",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. No secrets, home paths or employer references found by grep across the tree; the live server id is redacted (bin/ultra-round.js:34). The note carries a contact address on purpose (docs/index.md:19, marked allowlisted). Grep rerun at HEAD over the tree and the new review files: clean apart from the deliberate contact line. Fits; the public contact is the owner's choice.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "bin/ultra-round.js:34",
+         "docs/index.md:19"
+        ],
+        "v1": {
+         "clean": true
+        },
+        "checks": {
+         "grep-clean": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1335,6 +1958,28 @@
          "desc-match": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0051",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 2. MIT LICENSE (LICENSE:1-3) named in README.md:137-139; the repo description 'Ten rounds of an agent improving one game' now agrees with the README's ten rated rounds of revision (README.md:25-26). Consistent.",
+        "next": "Hold.",
+        "confidence": "medium",
+        "evidence": [
+         "LICENSE",
+         "README.md:25"
+        ],
+        "v1": {
+         "license": true,
+         "desc-match": true
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {
@@ -1378,6 +2023,28 @@
          "rendered": false
         },
         "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       },
+       {
+        "id": "r0052",
+        "type": "review",
+        "t": "2026-12-12T04:06Z",
+        "snap": "review-2",
+        "judge": "Polish rater, round 1",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 2. Jekyll config with standard plugins (docs/_config.yml:1-9) and a layout that pulls its stylesheet from the hub site (docs/_layouts/default.html:35-39), so the note depends on another repo. Not rendered in this pass. Unchanged; docs/ untouched in this pass. Fits; the cross-repo stylesheet is a deliberate shared design.",
+        "next": "Nothing in this pass touches docs/ (rendered stays unverified here).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_config.yml:1",
+         "docs/_layouts/default.html:35"
+        ],
+        "v1": {
+         "documented": true,
+         "rendered": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md"
        }
       ],
       "rubric": {

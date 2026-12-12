@@ -1,0 +1,79 @@
+{
+  "snap": "review-1",
+  "area": "method",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md",
+  "rows": [
+    {
+      "id": "method.rubric",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.5, weight 5. Anchor bands (RUBRIC.md:15-28), an explicit checklist formula MPS = 10 + 30 x P/122 capped at 43 (RUBRIC.md:32-36) that matches SCORECARD.md's 37/33/15 items (counted), and evidence rules (RUBRIC.md:49-55). Above 43 the credit is judged interpolation with weights 'roughly' set (RUBRIC.md:40-47), and the +/-3 open-dimension modifier is subjective. Fits the aim of a scale that does not saturate; the judged upper band is where most of this run's scores sit.",
+      "next": "Rubric v2 work: item-level criteria for the systems bands (upper-band). Frozen in v1 by design.",
+      "confidence": "high",
+      "evidence": [
+        "RUBRIC.md:15",
+        "RUBRIC.md:32",
+        "RUBRIC.md:40",
+        "SCORECARD.md:13"
+      ],
+      "v1": {
+        "formula": true,
+        "upper-band": false
+      }
+    },
+    {
+      "id": "method.prompt",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 3. Frozen with a version rule (PROMPT.md:3-6) and an honest provenance note on how it was forged and what was lost (PROMPT.md:8-13). Output contract is explicit (PROMPT.md:21-28). Serves cross-model comparison; the provenance note is the kind of detail a reviewer trusts.",
+      "next": "Hold; a prompt hash is a v2 nicety (checksum).",
+      "confidence": "medium",
+      "evidence": [
+        "PROMPT.md:3",
+        "PROMPT.md:8",
+        "PROMPT.md:21"
+      ],
+      "v1": {
+        "frozen": true,
+        "checksum": false
+      }
+    },
+    {
+      "id": "method.protocol",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 4. Track 1 steps are concrete (PROTOCOL.md:9-24) and era rules are explicit (PROTOCOL.md:34-38). Track 1 scoring is one human for ten minutes (PROTOCOL.md:18-20) with no second rater, and no Track 1 run is logged yet (RESULTS.md:6-7). Fits the comparability goal on paper; untested until a second run exists.",
+      "next": "Owner decision for Protocol v2 (second-rater).",
+      "confidence": "medium",
+      "evidence": [
+        "PROTOCOL.md:9",
+        "PROTOCOL.md:34",
+        "RESULTS.md:6"
+      ],
+      "v1": {
+        "eras": true,
+        "second-rater": false
+      }
+    },
+    {
+      "id": "method.loop",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 4. Loop steps and exit rules are explicit (FABLE5_ULTRA.md:24-47). The live rules are spread over three files: Loop v2 (FABLE5_ULTRA.md:49-77), v3 adoption (CAMPAIGN.md:94-110) and the test ratchet (game/tests/README.md:41-59). The evidence folder runs/ultra/round-N/ (FABLE5_ULTRA.md:26-27) is not in the repo. A reviewer can follow v1 but has to assemble v2 and v3 from three places.",
+      "next": "Write a short loop-rules index pointing to each version (one-place); kept for Round 2 because it touches spec wording.",
+      "confidence": "medium",
+      "evidence": [
+        "FABLE5_ULTRA.md:24",
+        "FABLE5_ULTRA.md:49",
+        "CAMPAIGN.md:94",
+        "game/tests/README.md:41"
+      ],
+      "v1": {
+        "steps": true,
+        "one-place": false
+      }
+    }
+  ]
+}

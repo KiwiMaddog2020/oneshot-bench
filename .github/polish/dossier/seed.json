@@ -1,0 +1,223 @@
+{
+  "game": "oneshot-bench",
+  "title": "oneshot-bench",
+  "eyebrow": "Polish dossier",
+  "areas": [
+    {
+      "id": "docs",
+      "name": "Documentation and first read",
+      "weight": 18,
+      "why": "A reviewer opening the repo cold must learn what was measured, how, and how much to trust it in two minutes.",
+      "rows": [
+        {
+          "id": "readme-first",
+          "name": "README first screen",
+          "weight": 5,
+          "planned": "What it is, why, the full curve with its source, status, and a limitations list, all on the first screen."
+        },
+        {
+          "id": "layout-guide",
+          "name": "Repo map and reading order",
+          "weight": 3,
+          "planned": "Every top-level path described, with a short suggested reading order."
+        },
+        {
+          "id": "run-instructions",
+          "name": "How to run the suite",
+          "weight": 4,
+          "planned": "Copy-paste steps that state the browser, the network need, where the result appears, and the expected output."
+        },
+        {
+          "id": "writeup",
+          "name": "Published write-up",
+          "weight": 4,
+          "planned": "Every count and figure in the note matches the ledger and names its source."
+        },
+        {
+          "id": "naming",
+          "name": "Round and file numbering",
+          "weight": 2,
+          "planned": "A one-paragraph key maps each TRAJECTORY row to its build file and panel file."
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "name": "Benchmark design",
+      "weight": 16,
+      "why": "The frozen spec is the part that outlives this run; it must be precise and fair.",
+      "rows": [
+        {
+          "id": "rubric",
+          "name": "Scale and rubric",
+          "weight": 5,
+          "planned": "Every band above 43 has item-level criteria as concrete as the checklist band."
+        },
+        {
+          "id": "prompt",
+          "name": "Frozen prompt and provenance",
+          "weight": 3,
+          "planned": "Frozen text, provenance, and a checksum so a rerun can prove it used the same prompt."
+        },
+        {
+          "id": "protocol",
+          "name": "Protocol and versioning",
+          "weight": 4,
+          "planned": "Protocol run end to end at least once, with a second rater rule for Track 1."
+        },
+        {
+          "id": "loop",
+          "name": "Track 2 loop definition",
+          "weight": 4,
+          "planned": "One current-rules page for the loop, with v1/v2/v3 changes dated."
+        }
+      ]
+    },
+    {
+      "id": "honesty",
+      "name": "Rigor and honesty of claims",
+      "weight": 24,
+      "why": "A benchmark from one run is only worth what its caveats are worth; this is what an AI-lab reviewer checks first.",
+      "rows": [
+        {
+          "id": "sample-size",
+          "name": "Sample size and self-rating disclosure",
+          "weight": 5,
+          "planned": "The README says plainly what n=1 and self-rating rule out."
+        },
+        {
+          "id": "rater-independence",
+          "name": "Rater independence",
+          "weight": 4,
+          "planned": "At least one blind rating by a rater outside the loop, recorded next to the panel score."
+        },
+        {
+          "id": "noise",
+          "name": "Score noise and uncertainty",
+          "weight": 4,
+          "planned": "Each score shown with its seat spread, and the README states the noise estimate and its source."
+        },
+        {
+          "id": "human-override",
+          "name": "Human checkpoint record",
+          "weight": 3,
+          "planned": "One dated session list with each finding's effect on the score."
+        },
+        {
+          "id": "claims-match",
+          "name": "Claims match the data",
+          "weight": 5,
+          "planned": "Every README claim is worded exactly as the data supports."
+        },
+        {
+          "id": "results-ledger",
+          "name": "Results ledger",
+          "weight": 3,
+          "planned": "RESULTS.md holds the score of record, or the README says why it has none."
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "name": "Run record and data",
+      "weight": 15,
+      "why": "The archived run is the evidence; it must be complete and checkable.",
+      "rows": [
+        {
+          "id": "artifacts",
+          "name": "Archived builds and panels",
+          "weight": 5,
+          "planned": "Complete archive with a key that says what each file is."
+        },
+        {
+          "id": "trajectory",
+          "name": "Trajectory ledger",
+          "weight": 4,
+          "planned": "Every promised column present and every row traceable to its panel."
+        },
+        {
+          "id": "traceability",
+          "name": "Traceability of references",
+          "weight": 3,
+          "planned": "Every reference resolves, or the README says where it points and why it is absent."
+        },
+        {
+          "id": "learnings",
+          "name": "Learnings documents",
+          "weight": 3,
+          "planned": "Learnings cite sources and any dated snapshot is labelled as dated."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "Game and test code",
+      "weight": 13,
+      "why": "The reproducible half of the benchmark lives here.",
+      "rows": [
+        {
+          "id": "suite",
+          "name": "Deterministic suite",
+          "weight": 5,
+          "planned": "Suite runs green on every push in a headless browser and the result is published."
+        },
+        {
+          "id": "feature-ledger",
+          "name": "Feature ledger and probe map",
+          "weight": 3,
+          "planned": "Each non-suite pass cites the panel or checkpoint that earned it."
+        },
+        {
+          "id": "game-build",
+          "name": "Game build code",
+          "weight": 3,
+          "planned": "Readable section headers and a pinned, integrity-checked dependency, without changing behaviour."
+        },
+        {
+          "id": "ultra-script",
+          "name": "Reference orchestration script",
+          "weight": 2,
+          "planned": "Header also says the file body runs inside a harness function."
+        }
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Repo hygiene and operations",
+      "weight": 13,
+      "why": "Small signals a reviewer notices: checks, ignores, privacy, licence.",
+      "rows": [
+        {
+          "id": "ci",
+          "name": "Automated checks",
+          "weight": 3,
+          "planned": "A workflow runs the suite headless and fails on any red assertion."
+        },
+        {
+          "id": "hygiene",
+          "name": "Repo hygiene",
+          "weight": 2,
+          "planned": "No placeholder files in populated folders; ignores cover local build output."
+        },
+        {
+          "id": "privacy",
+          "name": "Privacy and public safety",
+          "weight": 4,
+          "planned": "Nothing private in the tree, and any public contact is a deliberate choice."
+        },
+        {
+          "id": "license-meta",
+          "name": "Licence and repo metadata",
+          "weight": 2,
+          "planned": "Licence, description, topics and homepage all consistent."
+        },
+        {
+          "id": "site-build",
+          "name": "Published site build",
+          "weight": 2,
+          "planned": "Site builds from docs/ alone or the dependency is documented."
+        }
+      ]
+    }
+  ]
+}

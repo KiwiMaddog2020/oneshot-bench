@@ -1,0 +1,82 @@
+{
+  "snap": "review-1",
+  "area": "code",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md",
+  "rows": [
+    {
+      "id": "code.suite",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 5. 71 ordered assertions (counted in game/tests/suite.js), FNV-1a world fingerprint (game/tests/suite.js:100), honest known boundaries (game/tests/README.md:79-94). node --check passes. Not run in this pass: no browser on the rating machine. Serves the reproducibility claim; nothing runs it automatically.",
+      "next": "Add a headless CI run (automated); needs Playwright in CI, an owner call.",
+      "confidence": "medium",
+      "evidence": [
+        "game/tests/suite.js:100",
+        "game/tests/README.md:79"
+      ],
+      "v1": {
+        "assertions": true,
+        "automated": false
+      },
+      "checks": {
+        "syntax": "pass",
+        "green": "na"
+      }
+    },
+    {
+      "id": "code.feature-ledger",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 7.5, weight 3. FEATURES.json has 142 entries, 92 suite-covered, with conventions in _meta (game/tests/FEATURES.json); PROBE_MAP.json has 15 areas and a quirks list (game/tests/PROBE_MAP.json). All 142 are marked passes, some on best-effort backfill (FEATURES.json _meta.conventions). Fits; a reader may not know that passes on non-suite items rests on panel or human evidence.",
+      "next": "Hold; the ledger is append-only by its own rule (cited-passes).",
+      "confidence": "medium",
+      "evidence": [
+        "game/tests/FEATURES.json",
+        "game/tests/PROBE_MAP.json"
+      ],
+      "v1": {
+        "ledger": true,
+        "cited-passes": false
+      }
+    },
+    {
+      "id": "code.game-build",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 8.0, weight 3. Single 2152-line file with one 153 KB inline script that passes node --check; terse names and packed lines (game/index.html:900-910; 17 lines over 300 chars). Single-file is required by the contract (FABLE5_ULTRA.md:10-12). three.js loads from a CDN without an integrity hash (game/index.html:273). Fits the benchmark: it is the artifact being measured, not a product.",
+      "next": "Leave the measured artifact alone; changing it moves the benchmark (sri).",
+      "confidence": "medium",
+      "evidence": [
+        "game/index.html:273",
+        "game/index.html:900",
+        "FABLE5_ULTRA.md:10"
+      ],
+      "v1": {
+        "parses": true,
+        "sri": false
+      },
+      "checks": {
+        "syntax": "pass"
+      }
+    },
+    {
+      "id": "code.ultra-script",
+      "quality": 68,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 7.0, weight 2. Honest header says it will not run and why (bin/ultra-round.js:1-15); server id redacted (bin/ultra-round.js:34). It has a top-level return (bin/ultra-round.js:244), so node --check fails as a module; expected given the harness wraps it, but not stated. Fits the 'methodology, not a tool' framing (README.md:38-41).",
+      "next": "Published verbatim; leave as is (wrapped).",
+      "confidence": "medium",
+      "evidence": [
+        "bin/ultra-round.js:1",
+        "bin/ultra-round.js:244",
+        "README.md:38"
+      ],
+      "v1": {
+        "header": true,
+        "wrapped": false
+      }
+    }
+  ]
+}

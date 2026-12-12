@@ -1,0 +1,1407 @@
+{
+ "schema": 3,
+ "game": "oneshot-bench",
+ "title": "oneshot-bench",
+ "eyebrow": "Polish dossier",
+ "updated": "2026-12-12T04:04Z",
+ "boards": [],
+ "review": {
+  "snapshots": [
+   {
+    "id": "review-1",
+    "date": "2026-12-12",
+    "label": "Polish round 0",
+    "sha": "a1de7d8ca06f770b9e61408a1c348b92243a4ff8",
+    "judges": "Polish rater",
+    "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+   }
+  ],
+  "weights": {
+   "pillars": {
+    "docs": 18,
+    "method": 16,
+    "honesty": 24,
+    "record": 15,
+    "code": 13,
+    "ops": 13
+   },
+   "cats": {
+    "docs.readme-first": 5,
+    "docs.layout-guide": 3,
+    "docs.run-instructions": 4,
+    "docs.writeup": 4,
+    "docs.naming": 2,
+    "method.rubric": 5,
+    "method.prompt": 3,
+    "method.protocol": 4,
+    "method.loop": 4,
+    "honesty.sample-size": 5,
+    "honesty.rater-independence": 4,
+    "honesty.noise": 4,
+    "honesty.human-override": 3,
+    "honesty.claims-match": 5,
+    "honesty.results-ledger": 3,
+    "record.artifacts": 5,
+    "record.trajectory": 4,
+    "record.traceability": 3,
+    "record.learnings": 3,
+    "code.suite": 5,
+    "code.feature-ledger": 3,
+    "code.game-build": 3,
+    "code.ultra-script": 2,
+    "ops.ci": 3,
+    "ops.hygiene": 2,
+    "ops.privacy": 4,
+    "ops.license-meta": 2,
+    "ops.site-build": 2
+   },
+   "why": {
+    "docs": "A reviewer opening the repo cold must learn what was measured, how, and how much to trust it in two minutes.",
+    "method": "The frozen spec is the part that outlives this run; it must be precise and fair.",
+    "honesty": "A benchmark from one run is only worth what its caveats are worth; this is what an AI-lab reviewer checks first.",
+    "record": "The archived run is the evidence; it must be complete and checkable.",
+    "code": "The reproducible half of the benchmark lives here.",
+    "ops": "Small signals a reviewer notices: checks, ignores, privacy, licence."
+   }
+  },
+  "pillars": [
+   {
+    "id": "docs",
+    "name": "Documentation and first read",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "docs.readme-first",
+      "name": "README first screen",
+      "planned": "What it is, why, the full curve with its source, status, and a limitations list, all on the first screen.",
+      "events": [
+       {
+        "id": "r0005",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 68,
+        "vision": 25,
+        "why": "Polish craft 7.0, fit 6.5, weight 5. Clear what and why (README.md:3-6), two tracks (README.md:10-17), n=1 named (README.md:19-23). No result curve on the page, no limitations list, and 'The note explains' (README.md:22) points to the write-up without a link. Serves the benchmark goal partly: the reader gets 30 to 45.4 but not the curve, the status of the score, or the caveats in one place.",
+        "next": "Add the curve with sources (curve), a limitations section (limits) and a plain status line (status).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:3",
+         "README.md:19",
+         "README.md:22"
+        ],
+        "v1": {
+         "what-why": true,
+         "curve": false,
+         "limits": false,
+         "status": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "what-why",
+         "text": "First paragraph says what it is and why"
+        },
+        {
+         "id": "curve",
+         "text": "Full round-by-round curve shown with its source files"
+        },
+        {
+         "id": "limits",
+         "text": "A limitations section names n=1, self-rating, noise, the unofficial seed and the missing score of record"
+        },
+        {
+         "id": "status",
+         "text": "Status line says the run is paused and 45.4 is not a score of record"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.layout-guide",
+      "name": "Repo map and reading order",
+      "planned": "Every top-level path described, with a short suggested reading order.",
+      "events": [
+       {
+        "id": "r0006",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.0, weight 3. Layout list covers the spec, loop and learning files (README.md:43-54) but omits docs/ (the published note) and gives no reading order. A reviewer can find most files, but not where to start or where the published write-up lives in the tree.",
+        "next": "List docs/ and bin/ in Layout (all-paths) and add a reading order (order).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:43",
+         "docs/index.md"
+        ],
+        "v1": {
+         "all-paths": false,
+         "order": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "all-paths",
+         "text": "Every top-level path, including docs/ and bin/, is described"
+        },
+        {
+         "id": "order",
+         "text": "A suggested reading order for a first visit"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.run-instructions",
+      "name": "How to run the suite",
+      "planned": "Copy-paste steps that state the browser, the network need, where the result appears, and the expected output.",
+      "events": [
+       {
+        "id": "r0007",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.5, weight 4. Serve and open commands exist (README.md:32-35, game/tests/README.md:8-19). The page needs network once for three.js from a CDN (game/index.html:273, game/tests/README.md:89-90) and the result is read by hand from the console; the README does not say either. Close to the goal: a stranger can run it in a browser, but may be surprised by the CDN fetch and the manual read-out.",
+        "next": "State prerequisites and the read-out in the README (prereqs).",
+        "confidence": "medium",
+        "evidence": [
+         "README.md:32",
+         "game/tests/README.md:8",
+         "game/index.html:273"
+        ],
+        "v1": {
+         "commands": true,
+         "prereqs": false
+        },
+        "checks": {
+         "suite-green": "na"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "commands",
+         "text": "Commands to serve the build and open the suite URL"
+        },
+        {
+         "id": "prereqs",
+         "text": "README states the browser and the one-time CDN fetch, and how to read the result"
+        }
+       ],
+       "craft": [],
+       "own": [
+        {
+         "id": "suite-green",
+         "text": "Suite reports 71/71 and world_hash 911b6032 on a fresh page",
+         "how": "played"
+        }
+       ]
+      }
+     },
+     {
+      "id": "docs.writeup",
+      "name": "Published write-up",
+      "planned": "Every count and figure in the note matches the ledger and names its source.",
+      "events": [
+       {
+        "id": "r0008",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 0,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. Plain, careful prose that names n=1 (docs/index.md:36-41) and refuses to call 45.4 a result (docs/index.md:114-120). Title says ten rounds (docs/index.md:2) while the body says eleven rounds of revision reached 45.4 (docs/index.md:38,43); the data has a seed plus ten rated revision rounds (TRAJECTORY.md:9-19). The 5-9% vs 50-70% verification-cost figures (docs/index.md:73-76) have no link to their source file. Serves the goal well for a general reader; the round-count wording is the one place a careful reviewer would stop.",
+        "next": "Owner decision: the note is published and frozen for this pass; reword the round count (round-count) and add the source link (cost-source) on the site.",
+        "confidence": "medium",
+        "evidence": [
+         "docs/index.md:2",
+         "docs/index.md:43",
+         "docs/index.md:73",
+         "TRAJECTORY.md:19"
+        ],
+        "v1": {
+         "round-count": false,
+         "cost-source": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "round-count",
+         "text": "Round count wording matches TRAJECTORY.md"
+        },
+        {
+         "id": "cost-source",
+         "text": "Verification-cost figures point to runs/loop-efficiency-research.json"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "docs.naming",
+      "name": "Round and file numbering",
+      "planned": "A one-paragraph key maps each TRAJECTORY row to its build file and panel file.",
+      "events": [
+       {
+        "id": "r0009",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 58,
+        "vision": 0,
+        "why": "Polish craft 5.5, fit 6.0, weight 2. runs/.../round-N-panel.json holds the rating of the round N-1 build: round-1-panel.json has round_mps 30, the seed's score (runs/fable-5-ultra-2026-06-10/round-1-panel.json, TRAJECTORY.md:9). CAMPAIGN.md:18 calls the same thing 'round-11 rating, build = round-10 output'. Nothing in the README explains the offset. A reviewer who checks a score against its panel file will find an off-by-one with no key.",
+        "next": "Add the file key to the README (key); the files themselves stay as recorded.",
+        "confidence": "medium",
+        "evidence": [
+         "runs/fable-5-ultra-2026-06-10/round-1-panel.json",
+         "CAMPAIGN.md:18",
+         "TRAJECTORY.md:9"
+        ],
+        "v1": {
+         "key": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "key",
+         "text": "README maps round-N-panel.json to the round N-1 build and explains the partial file"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "method",
+    "name": "Benchmark design",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "method.rubric",
+      "name": "Scale and rubric",
+      "planned": "Every band above 43 has item-level criteria as concrete as the checklist band.",
+      "events": [
+       {
+        "id": "r0016",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.5, weight 5. Anchor bands (RUBRIC.md:15-28), an explicit checklist formula MPS = 10 + 30 x P/122 capped at 43 (RUBRIC.md:32-36) that matches SCORECARD.md's 37/33/15 items (counted), and evidence rules (RUBRIC.md:49-55). Above 43 the credit is judged interpolation with weights 'roughly' set (RUBRIC.md:40-47), and the +/-3 open-dimension modifier is subjective. Fits the aim of a scale that does not saturate; the judged upper band is where most of this run's scores sit.",
+        "next": "Rubric v2 work: item-level criteria for the systems bands (upper-band). Frozen in v1 by design.",
+        "confidence": "high",
+        "evidence": [
+         "RUBRIC.md:15",
+         "RUBRIC.md:32",
+         "RUBRIC.md:40",
+         "SCORECARD.md:13"
+        ],
+        "v1": {
+         "formula": true,
+         "upper-band": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "formula",
+         "text": "Checklist band formula is explicit and matches the scorecard counts"
+        },
+        {
+         "id": "upper-band",
+         "text": "Bands above 43 have item-level criteria, not rough weights"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "method.prompt",
+      "name": "Frozen prompt and provenance",
+      "planned": "Frozen text, provenance, and a checksum so a rerun can prove it used the same prompt.",
+      "events": [
+       {
+        "id": "r0017",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 3. Frozen with a version rule (PROMPT.md:3-6) and an honest provenance note on how it was forged and what was lost (PROMPT.md:8-13). Output contract is explicit (PROMPT.md:21-28). Serves cross-model comparison; the provenance note is the kind of detail a reviewer trusts.",
+        "next": "Hold; a prompt hash is a v2 nicety (checksum).",
+        "confidence": "medium",
+        "evidence": [
+         "PROMPT.md:3",
+         "PROMPT.md:8",
+         "PROMPT.md:21"
+        ],
+        "v1": {
+         "frozen": true,
+         "checksum": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "frozen",
+         "text": "Version rule and provenance stated"
+        },
+        {
+         "id": "checksum",
+         "text": "A published hash of the frozen prompt text"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "method.protocol",
+      "name": "Protocol and versioning",
+      "planned": "Protocol run end to end at least once, with a second rater rule for Track 1.",
+      "events": [
+       {
+        "id": "r0018",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 7.5, weight 4. Track 1 steps are concrete (PROTOCOL.md:9-24) and era rules are explicit (PROTOCOL.md:34-38). Track 1 scoring is one human for ten minutes (PROTOCOL.md:18-20) with no second rater, and no Track 1 run is logged yet (RESULTS.md:6-7). Fits the comparability goal on paper; untested until a second run exists.",
+        "next": "Owner decision for Protocol v2 (second-rater).",
+        "confidence": "medium",
+        "evidence": [
+         "PROTOCOL.md:9",
+         "PROTOCOL.md:34",
+         "RESULTS.md:6"
+        ],
+        "v1": {
+         "eras": true,
+         "second-rater": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "eras",
+         "text": "Versioning and era rules stated"
+        },
+        {
+         "id": "second-rater",
+         "text": "Track 1 names a second rater or a tie rule"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "method.loop",
+      "name": "Track 2 loop definition",
+      "planned": "One current-rules page for the loop, with v1/v2/v3 changes dated.",
+      "events": [
+       {
+        "id": "r0019",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 50,
+        "why": "Polish craft 7.0, fit 7.5, weight 4. Loop steps and exit rules are explicit (FABLE5_ULTRA.md:24-47). The live rules are spread over three files: Loop v2 (FABLE5_ULTRA.md:49-77), v3 adoption (CAMPAIGN.md:94-110) and the test ratchet (game/tests/README.md:41-59). The evidence folder runs/ultra/round-N/ (FABLE5_ULTRA.md:26-27) is not in the repo. A reviewer can follow v1 but has to assemble v2 and v3 from three places.",
+        "next": "Write a short loop-rules index pointing to each version (one-place); kept for Round 2 because it touches spec wording.",
+        "confidence": "medium",
+        "evidence": [
+         "FABLE5_ULTRA.md:24",
+         "FABLE5_ULTRA.md:49",
+         "CAMPAIGN.md:94",
+         "game/tests/README.md:41"
+        ],
+        "v1": {
+         "steps": true,
+         "one-place": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "steps",
+         "text": "Loop steps and exit rule are written down"
+        },
+        {
+         "id": "one-place",
+         "text": "Current loop rules in one place"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "honesty",
+    "name": "Rigor and honesty of claims",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "honesty.sample-size",
+      "name": "Sample size and self-rating disclosure",
+      "planned": "The README says plainly what n=1 and self-rating rule out.",
+      "events": [
+       {
+        "id": "r0010",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 7.5, weight 5. README states n=1 and self-rating by sibling agents (README.md:20-23); the note repeats it (docs/index.md:36-41). Disclosed, but the README defers 'what that buys' to the note instead of saying it.",
+        "next": "Spell out what the run cannot show in the limitations section (bounds).",
+        "confidence": "high",
+        "evidence": [
+         "README.md:20",
+         "docs/index.md:36"
+        ],
+        "v1": {
+         "stated": true,
+         "bounds": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "stated",
+         "text": "n=1 and self-rating stated on the first screen"
+        },
+        {
+         "id": "bounds",
+         "text": "README lists what the run cannot show"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "honesty.rater-independence",
+      "name": "Rater independence",
+      "planned": "At least one blind rating by a rater outside the loop, recorded next to the panel score.",
+      "events": [
+       {
+        "id": "r0011",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 55,
+        "vision": 0,
+        "why": "Polish craft 5.5, fit 5.5, weight 4. Panels and probes are agents from the same harness as the builders (FABLE5_ULTRA.md:28-31). Merge rules are careful (median, harsh, ties down: runs/fable-5-ultra-2026-06-10/round-11-panel.json derivation) and an adversarial hunter exists (FABLE5_ULTRA.md:57-59). Only two human checkpoints (HANDS_ON_FINDINGS.md:3,20); one of them moved a score (TRAJECTORY.md:18). Seat agreement within 0.5 (PROMPT_LEARNINGS.md:47-48) shows consistency, not accuracy; the README does not say that.",
+        "next": "Disclose in the limitations (disclosed); an independent rating is an owner call (independent).",
+        "confidence": "medium",
+        "evidence": [
+         "FABLE5_ULTRA.md:28",
+         "FABLE5_ULTRA.md:57",
+         "HANDS_ON_FINDINGS.md:3",
+         "TRAJECTORY.md:18"
+        ],
+        "v1": {
+         "disclosed": false,
+         "independent": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "disclosed",
+         "text": "README says the raters share the builder's family and what that risks"
+        },
+        {
+         "id": "independent",
+         "text": "One independent or human scorecard rating of a scored build"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "honesty.noise",
+      "name": "Score noise and uncertainty",
+      "planned": "Each score shown with its seat spread, and the README states the noise estimate and its source.",
+      "events": [
+       {
+        "id": "r0012",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 50,
+        "vision": 0,
+        "why": "Polish craft 5.0, fit 5.0, weight 4. The repo itself estimates ~0.3 MPS of panel noise per delta (PROMPT_LEARNINGS.md:51-53) and records seat spreads (TRAJECTORY.md:15-17), but the README and the curve carry no uncertainty. Deltas of +0.4 and +0.6 (TRAJECTORY.md:16,18,19) sit within about two times that noise. The plateau claim is still supported by the shape; the size of individual late steps is not.",
+        "next": "State the noise estimate in the limitations (stated); a spread column is Round 2 (spreads).",
+        "confidence": "medium",
+        "evidence": [
+         "PROMPT_LEARNINGS.md:51",
+         "TRAJECTORY.md:15",
+         "TRAJECTORY.md:19"
+        ],
+        "v1": {
+         "stated": false,
+         "spreads": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "stated",
+         "text": "README states the ~0.3 noise estimate with its source"
+        },
+        {
+         "id": "spreads",
+         "text": "Curve shown with per-round seat spread"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "honesty.human-override",
+      "name": "Human checkpoint record",
+      "planned": "One dated session list with each finding's effect on the score.",
+      "events": [
+       {
+        "id": "r0013",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.5, weight 3. Both sessions are filed with severity and acceptance tests (HANDS_ON_FINDINGS.md:3-18, 27-48) and the override shows in the ledger (TRAJECTORY.md:18). The file is newest-first with two top-level headings (HANDS_ON_FINDINGS.md:1,20), which reads as two documents. Directly serves the note's Lesson 3.",
+        "next": "Hold; the file is a run record (effect).",
+        "confidence": "medium",
+        "evidence": [
+         "HANDS_ON_FINDINGS.md:1",
+         "HANDS_ON_FINDINGS.md:20",
+         "TRAJECTORY.md:18"
+        ],
+        "v1": {
+         "filed": true,
+         "effect": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "filed",
+         "text": "Each session filed with findings and acceptance tests"
+        },
+        {
+         "id": "effect",
+         "text": "Each finding names its score effect"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "honesty.claims-match",
+      "name": "Claims match the data",
+      "planned": "Every README claim is worded exactly as the data supports.",
+      "events": [
+       {
+        "id": "r0014",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 63,
+        "vision": 50,
+        "why": "Polish craft 6.5, fit 6.0, weight 5. Every published score matches its panel file (round_mps 30 to 45.4 in runs/fable-5-ultra-2026-06-10/round-1..11-panel.json). But README.md:19-20 says 45.4 came 'over eleven rounds' when the data has a seed plus ten rated revision rounds and an unscored round 11 (TRAJECTORY.md:19-20); the seed is called a one-shot without saying it is the unofficial Track 1 datapoint (FABLE5_ULTRA.md:19-22); 'never saturates' (README.md:6) states a design aim as fact. The numbers are right; three phrasings round up.",
+        "next": "Reword the three README claims (wording); scores untouched.",
+        "confidence": "high",
+        "evidence": [
+         "README.md:6",
+         "README.md:19",
+         "TRAJECTORY.md:20",
+         "FABLE5_ULTRA.md:19"
+        ],
+        "v1": {
+         "numbers": true,
+         "wording": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "numbers",
+         "text": "Published scores match the panel files"
+        },
+        {
+         "id": "wording",
+         "text": "README wording on round count, seed status and saturation matches the data"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "honesty.results-ledger",
+      "name": "Results ledger",
+      "planned": "RESULTS.md holds the score of record, or the README says why it has none.",
+      "events": [
+       {
+        "id": "r0015",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 50,
+        "vision": 0,
+        "why": "Polish craft 5.0, fit 5.0, weight 3. RESULTS.md has a header row and no data rows (RESULTS.md:6-7). This is consistent with the run being paused with no score of record (docs/index.md:114-120), but nothing in the README says so. A stranger reads the empty table as missing work.",
+        "next": "Explain in the README (explained); a score of record needs the final rating panel (recorded), an owner call.",
+        "confidence": "medium",
+        "evidence": [
+         "RESULTS.md:6",
+         "PROTOCOL.md:29"
+        ],
+        "v1": {
+         "explained": false,
+         "recorded": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "explained",
+         "text": "README explains why RESULTS.md has no rows"
+        },
+        {
+         "id": "recorded",
+         "text": "A score of record exists"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "record",
+    "name": "Run record and data",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "record.artifacts",
+      "name": "Archived builds and panels",
+      "planned": "Complete archive with a key that says what each file is.",
+      "events": [
+       {
+        "id": "r0025",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 50,
+        "why": "Polish craft 8.5, fit 8.5, weight 5. Every round's build is kept (runs/fable-5-ultra-2026-06-10/round-0-seed.html to round-11.html, all end in </html>, checked), every rating has a JSON panel with a written derivation (round-2-panel.json and others), and the seed response is kept verbatim (seed-response-verbatim.md). round-10-panel-partial.json has no explanation. Matches the 'failures are the data' aim (README.md:53-54).",
+        "next": "Explain the partial file in the README key (partial-explained).",
+        "confidence": "high",
+        "evidence": [
+         "runs/fable-5-ultra-2026-06-10/round-0-seed.html",
+         "runs/fable-5-ultra-2026-06-10/round-2-panel.json",
+         "runs/fable-5-ultra-2026-06-10/seed-response-verbatim.md",
+         "README.md:53"
+        ],
+        "v1": {
+         "complete": true,
+         "partial-explained": false
+        },
+        "checks": {
+         "html-closed": "pass",
+         "json-valid": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "complete",
+         "text": "A build and a panel file for every scored round"
+        },
+        {
+         "id": "partial-explained",
+         "text": "The partial panel file is explained"
+        }
+       ],
+       "craft": [],
+       "own": [
+        {
+         "id": "html-closed",
+         "text": "Every archived build ends in </html>",
+         "how": "code"
+        },
+        {
+         "id": "json-valid",
+         "text": "Every panel JSON parses",
+         "how": "code"
+        }
+       ]
+      }
+     },
+     {
+      "id": "record.trajectory",
+      "name": "Trajectory ledger",
+      "planned": "Every promised column present and every row traceable to its panel.",
+      "events": [
+       {
+        "id": "r0026",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 4. One row per round with lanes, commit and panel notes (TRAJECTORY.md:7-21). The projection-vs-realized column promised in FABLE5_ULTRA.md:62-64 and CAMPAIGN.md:82-83 is not there. Serves the curve claim directly.",
+        "next": "Run record; leave as is (projection).",
+        "confidence": "medium",
+        "evidence": [
+         "TRAJECTORY.md:7",
+         "FABLE5_ULTRA.md:62",
+         "CAMPAIGN.md:82"
+        ],
+        "v1": {
+         "rows": true,
+         "projection": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "rows",
+         "text": "A row for every round with score and notes"
+        },
+        {
+         "id": "projection",
+         "text": "Projection-vs-realized column present"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "record.traceability",
+      "name": "Traceability of references",
+      "planned": "Every reference resolves, or the README says where it points and why it is absent.",
+      "events": [
+       {
+        "id": "r0027",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 53,
+        "vision": 0,
+        "why": "Polish craft 5.0, fit 5.5, weight 3. TRAJECTORY.md commit hashes (TRAJECTORY.md:9-21) do not exist in this repo: the GitHub commits API returns 'No commit found' for 4cf885f, 407e6bf and e0352e6. The evidence folder runs/ultra/round-N/ (FABLE5_ULTRA.md:26-27) and rubrics/ (CAMPAIGN.md:101-102) are not published. The record is internally consistent, but outside references dangle without a note.",
+        "next": "Note the dangling references in the README (noted); publishing evidence is an owner call (published).",
+        "confidence": "medium",
+        "evidence": [
+         "TRAJECTORY.md:9",
+         "FABLE5_ULTRA.md:26",
+         "CAMPAIGN.md:101"
+        ],
+        "v1": {
+         "noted": false,
+         "published": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "noted",
+         "text": "README says the commit hashes and evidence folders refer to the private working repo"
+        },
+        {
+         "id": "published",
+         "text": "Per-round screenshots and console logs published"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "record.learnings",
+      "name": "Learnings documents",
+      "planned": "Learnings cite sources and any dated snapshot is labelled as dated.",
+      "events": [
+       {
+        "id": "r0028",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 75,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 7.5, weight 3. Each learning cites where it was taught (PROMPT_LEARNINGS.md:18-39). Its trajectory snapshot stops at round 9 with 'r9 panel pending' (PROMPT_LEARNINGS.md:104-107). CAMPAIGN.md is dense planner shorthand (CAMPAIGN.md:26-46). Useful to a careful reader; the stale snapshot can confuse.",
+        "next": "Note in the README reading key that files are dated records (dated).",
+        "confidence": "medium",
+        "evidence": [
+         "PROMPT_LEARNINGS.md:18",
+         "PROMPT_LEARNINGS.md:104",
+         "CAMPAIGN.md:26"
+        ],
+        "v1": {
+         "cited": true,
+         "dated": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "cited",
+         "text": "Each learning cites its source"
+        },
+        {
+         "id": "dated",
+         "text": "README notes that dated snapshots inside the run files are as of their date"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "code",
+    "name": "Game and test code",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "code.suite",
+      "name": "Deterministic suite",
+      "planned": "Suite runs green on every push in a headless browser and the result is published.",
+      "events": [
+       {
+        "id": "r0001",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 5. 71 ordered assertions (counted in game/tests/suite.js), FNV-1a world fingerprint (game/tests/suite.js:100), honest known boundaries (game/tests/README.md:79-94). node --check passes. Not run in this pass: no browser on the rating machine. Serves the reproducibility claim; nothing runs it automatically.",
+        "next": "Add a headless CI run (automated); needs Playwright in CI, an owner call.",
+        "confidence": "medium",
+        "evidence": [
+         "game/tests/suite.js:100",
+         "game/tests/README.md:79"
+        ],
+        "v1": {
+         "assertions": true,
+         "automated": false
+        },
+        "checks": {
+         "syntax": "pass",
+         "green": "na"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "assertions",
+         "text": "71 assertions with a world fingerprint"
+        },
+        {
+         "id": "automated",
+         "text": "Suite runs automatically on push"
+        }
+       ],
+       "craft": [],
+       "own": [
+        {
+         "id": "syntax",
+         "text": "suite.js passes node --check",
+         "how": "code"
+        },
+        {
+         "id": "green",
+         "text": "Suite reports 71/71 on a fresh page",
+         "how": "played"
+        }
+       ]
+      }
+     },
+     {
+      "id": "code.feature-ledger",
+      "name": "Feature ledger and probe map",
+      "planned": "Each non-suite pass cites the panel or checkpoint that earned it.",
+      "events": [
+       {
+        "id": "r0002",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 7.5, weight 3. FEATURES.json has 142 entries, 92 suite-covered, with conventions in _meta (game/tests/FEATURES.json); PROBE_MAP.json has 15 areas and a quirks list (game/tests/PROBE_MAP.json). All 142 are marked passes, some on best-effort backfill (FEATURES.json _meta.conventions). Fits; a reader may not know that passes on non-suite items rests on panel or human evidence.",
+        "next": "Hold; the ledger is append-only by its own rule (cited-passes).",
+        "confidence": "medium",
+        "evidence": [
+         "game/tests/FEATURES.json",
+         "game/tests/PROBE_MAP.json"
+        ],
+        "v1": {
+         "ledger": true,
+         "cited-passes": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "ledger",
+         "text": "Ledger with suite_covered and passes flags"
+        },
+        {
+         "id": "cited-passes",
+         "text": "Non-suite passes cite their evidence file"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "code.game-build",
+      "name": "Game build code",
+      "planned": "Readable section headers and a pinned, integrity-checked dependency, without changing behaviour.",
+      "events": [
+       {
+        "id": "r0003",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 70,
+        "vision": 50,
+        "why": "Polish craft 6.0, fit 8.0, weight 3. Single 2152-line file with one 153 KB inline script that passes node --check; terse names and packed lines (game/index.html:900-910; 17 lines over 300 chars). Single-file is required by the contract (FABLE5_ULTRA.md:10-12). three.js loads from a CDN without an integrity hash (game/index.html:273). Fits the benchmark: it is the artifact being measured, not a product.",
+        "next": "Leave the measured artifact alone; changing it moves the benchmark (sri).",
+        "confidence": "medium",
+        "evidence": [
+         "game/index.html:273",
+         "game/index.html:900",
+         "FABLE5_ULTRA.md:10"
+        ],
+        "v1": {
+         "parses": true,
+         "sri": false
+        },
+        "checks": {
+         "syntax": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "parses",
+         "text": "Inline script parses"
+        },
+        {
+         "id": "sri",
+         "text": "CDN script pinned with an integrity hash"
+        }
+       ],
+       "craft": [],
+       "own": [
+        {
+         "id": "syntax",
+         "text": "Inline script passes node --check",
+         "how": "code"
+        }
+       ]
+      }
+     },
+     {
+      "id": "code.ultra-script",
+      "name": "Reference orchestration script",
+      "planned": "Header also says the file body runs inside a harness function.",
+      "events": [
+       {
+        "id": "r0004",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 68,
+        "vision": 50,
+        "why": "Polish craft 6.5, fit 7.0, weight 2. Honest header says it will not run and why (bin/ultra-round.js:1-15); server id redacted (bin/ultra-round.js:34). It has a top-level return (bin/ultra-round.js:244), so node --check fails as a module; expected given the harness wraps it, but not stated. Fits the 'methodology, not a tool' framing (README.md:38-41).",
+        "next": "Published verbatim; leave as is (wrapped).",
+        "confidence": "medium",
+        "evidence": [
+         "bin/ultra-round.js:1",
+         "bin/ultra-round.js:244",
+         "README.md:38"
+        ],
+        "v1": {
+         "header": true,
+         "wrapped": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "header",
+         "text": "Header states it is reference only"
+        },
+        {
+         "id": "wrapped",
+         "text": "Header notes the body is a harness function body"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   },
+   {
+    "id": "ops",
+    "name": "Repo hygiene and operations",
+    "summary": "",
+    "gaps": [],
+    "categories": [
+     {
+      "id": "ops.ci",
+      "name": "Automated checks",
+      "planned": "A workflow runs the suite headless and fails on any red assertion.",
+      "events": [
+       {
+        "id": "r0020",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 30,
+        "vision": 0,
+        "why": "Polish craft 2.0, fit 4.0, weight 3. No .github/workflows at BASE; no lint or test config. The suite needs a real browser (game/tests/README.md:10-13). A benchmark that sells a deterministic suite would be expected to run it on push.",
+        "next": "Owner call: a headless workflow needs Playwright installed in CI (workflow, suite-in-ci).",
+        "confidence": "medium",
+        "evidence": [
+         "game/tests/README.md:10"
+        ],
+        "v1": {
+         "workflow": false,
+         "suite-in-ci": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "workflow",
+         "text": "A CI workflow runs on push and pull request"
+        },
+        {
+         "id": "suite-in-ci",
+         "text": "The suite runs in that workflow"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.hygiene",
+      "name": "Repo hygiene",
+      "planned": "No placeholder files in populated folders; ignores cover local build output.",
+      "events": [
+       {
+        "id": "r0021",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 73,
+        "vision": 0,
+        "why": "Polish craft 7.0, fit 7.5, weight 2. .gitignore has two entries (.gitignore:1-2) and does not cover the Jekyll build output of docs/ or OS files; runs/.gitkeep sits in a folder that already has files. Little effect on the goal.",
+        "next": "Remove runs/.gitkeep (no-stray) and extend .gitignore (ignores).",
+        "confidence": "medium",
+        "evidence": [
+         ".gitignore:1",
+         "runs/.gitkeep"
+        ],
+        "v1": {
+         "no-stray": false,
+         "ignores": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "no-stray",
+         "text": "No placeholder in a populated folder"
+        },
+        {
+         "id": "ignores",
+         "text": "Ignores cover Jekyll output and OS files"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.privacy",
+      "name": "Privacy and public safety",
+      "planned": "Nothing private in the tree, and any public contact is a deliberate choice.",
+      "events": [
+       {
+        "id": "r0022",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 85,
+        "vision": 100,
+        "why": "Polish craft 8.5, fit 8.5, weight 4. No secrets, home paths or employer references found by grep across the tree; the live server id is redacted (bin/ultra-round.js:34). The note carries a contact address on purpose (docs/index.md:19, marked allowlisted). Fits; the public contact is the owner's choice.",
+        "next": "Hold.",
+        "confidence": "high",
+        "evidence": [
+         "bin/ultra-round.js:34",
+         "docs/index.md:19"
+        ],
+        "v1": {
+         "clean": true
+        },
+        "checks": {
+         "grep-clean": "pass"
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "clean",
+         "text": "No secrets or private paths in the tree"
+        }
+       ],
+       "craft": [],
+       "own": [
+        {
+         "id": "grep-clean",
+         "text": "Grep for keys, home paths and employer names is clean",
+         "how": "code"
+        }
+       ]
+      }
+     },
+     {
+      "id": "ops.license-meta",
+      "name": "Licence and repo metadata",
+      "planned": "Licence, description, topics and homepage all consistent.",
+      "events": [
+       {
+        "id": "r0023",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 80,
+        "vision": 50,
+        "why": "Polish craft 8.0, fit 8.0, weight 2. MIT LICENSE present (LICENSE:1-3) and named in the README (README.md:56-58); description, homepage and topics are set on GitHub. Fits.",
+        "next": "Description says ten rounds; README will say a seed plus ten rated rounds, which agrees (desc-match).",
+        "confidence": "medium",
+        "evidence": [
+         "LICENSE",
+         "README.md:56"
+        ],
+        "v1": {
+         "license": true,
+         "desc-match": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "license",
+         "text": "Licence file and README mention agree"
+        },
+        {
+         "id": "desc-match",
+         "text": "Repo description matches the README's round count"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     },
+     {
+      "id": "ops.site-build",
+      "name": "Published site build",
+      "planned": "Site builds from docs/ alone or the dependency is documented.",
+      "events": [
+       {
+        "id": "r0024",
+        "type": "review",
+        "t": "2026-12-12T04:04Z",
+        "snap": "review-1",
+        "judge": "Polish rater, round 0",
+        "model": "Claude",
+        "quality": 78,
+        "vision": 50,
+        "why": "Polish craft 7.5, fit 8.0, weight 2. Jekyll config with standard plugins (docs/_config.yml:1-9) and a layout that pulls its stylesheet from the hub site (docs/_layouts/default.html:35-39), so the note depends on another repo. Not rendered in this pass. Fits; the cross-repo stylesheet is a deliberate shared design.",
+        "next": "Nothing in this pass touches docs/ (rendered stays unverified here).",
+        "confidence": "medium",
+        "evidence": [
+         "docs/_config.yml:1",
+         "docs/_layouts/default.html:35"
+        ],
+        "v1": {
+         "documented": true,
+         "rendered": false
+        },
+        "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md"
+       }
+      ],
+      "rubric": {
+       "v1": [
+        {
+         "id": "documented",
+         "text": "Cross-repo stylesheet dependency documented"
+        },
+        {
+         "id": "rendered",
+         "text": "Site render verified after this change"
+        }
+       ],
+       "craft": [],
+       "own": []
+      }
+     }
+    ]
+   }
+  ],
+  "rubric": {
+   "version": 2,
+   "t": "2026-12-12T04:04Z",
+   "src": ".github/polish/dossier/rubric.json"
+  }
+ }
+}

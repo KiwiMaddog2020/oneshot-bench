@@ -1,0 +1,415 @@
+{
+  "game": "oneshot-bench",
+  "version": 2,
+  "rows": {
+    "docs.readme-first": {
+      "v1": [
+        {
+          "id": "what-why",
+          "text": "First paragraph says what it is and why"
+        },
+        {
+          "id": "curve",
+          "text": "Full round-by-round curve shown with its source files"
+        },
+        {
+          "id": "limits",
+          "text": "A limitations section names n=1, self-rating, noise, the unofficial seed and the missing score of record"
+        },
+        {
+          "id": "status",
+          "text": "Status line says the run is paused and 45.4 is not a score of record"
+        }
+      ],
+      "craft": []
+    },
+    "docs.layout-guide": {
+      "v1": [
+        {
+          "id": "all-paths",
+          "text": "Every top-level path, including docs/ and bin/, is described"
+        },
+        {
+          "id": "order",
+          "text": "A suggested reading order for a first visit"
+        }
+      ],
+      "craft": []
+    },
+    "docs.run-instructions": {
+      "v1": [
+        {
+          "id": "commands",
+          "text": "Commands to serve the build and open the suite URL"
+        },
+        {
+          "id": "prereqs",
+          "text": "README states the browser and the one-time CDN fetch, and how to read the result"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "suite-green",
+          "text": "Suite reports 71/71 and world_hash 911b6032 on a fresh page",
+          "how": "played"
+        }
+      ]
+    },
+    "docs.writeup": {
+      "v1": [
+        {
+          "id": "round-count",
+          "text": "Round count wording matches TRAJECTORY.md"
+        },
+        {
+          "id": "cost-source",
+          "text": "Verification-cost figures point to runs/loop-efficiency-research.json"
+        }
+      ],
+      "craft": []
+    },
+    "docs.naming": {
+      "v1": [
+        {
+          "id": "key",
+          "text": "README maps round-N-panel.json to the round N-1 build and explains the partial file"
+        }
+      ],
+      "craft": []
+    },
+    "method.rubric": {
+      "v1": [
+        {
+          "id": "formula",
+          "text": "Checklist band formula is explicit and matches the scorecard counts"
+        },
+        {
+          "id": "upper-band",
+          "text": "Bands above 43 have item-level criteria, not rough weights"
+        }
+      ],
+      "craft": []
+    },
+    "method.prompt": {
+      "v1": [
+        {
+          "id": "frozen",
+          "text": "Version rule and provenance stated"
+        },
+        {
+          "id": "checksum",
+          "text": "A published hash of the frozen prompt text"
+        }
+      ],
+      "craft": []
+    },
+    "method.protocol": {
+      "v1": [
+        {
+          "id": "eras",
+          "text": "Versioning and era rules stated"
+        },
+        {
+          "id": "second-rater",
+          "text": "Track 1 names a second rater or a tie rule"
+        }
+      ],
+      "craft": []
+    },
+    "method.loop": {
+      "v1": [
+        {
+          "id": "steps",
+          "text": "Loop steps and exit rule are written down"
+        },
+        {
+          "id": "one-place",
+          "text": "Current loop rules in one place"
+        }
+      ],
+      "craft": []
+    },
+    "honesty.sample-size": {
+      "v1": [
+        {
+          "id": "stated",
+          "text": "n=1 and self-rating stated on the first screen"
+        },
+        {
+          "id": "bounds",
+          "text": "README lists what the run cannot show"
+        }
+      ],
+      "craft": []
+    },
+    "honesty.rater-independence": {
+      "v1": [
+        {
+          "id": "disclosed",
+          "text": "README says the raters share the builder's family and what that risks"
+        },
+        {
+          "id": "independent",
+          "text": "One independent or human scorecard rating of a scored build"
+        }
+      ],
+      "craft": []
+    },
+    "honesty.noise": {
+      "v1": [
+        {
+          "id": "stated",
+          "text": "README states the ~0.3 noise estimate with its source"
+        },
+        {
+          "id": "spreads",
+          "text": "Curve shown with per-round seat spread"
+        }
+      ],
+      "craft": []
+    },
+    "honesty.human-override": {
+      "v1": [
+        {
+          "id": "filed",
+          "text": "Each session filed with findings and acceptance tests"
+        },
+        {
+          "id": "effect",
+          "text": "Each finding names its score effect"
+        }
+      ],
+      "craft": []
+    },
+    "honesty.claims-match": {
+      "v1": [
+        {
+          "id": "numbers",
+          "text": "Published scores match the panel files"
+        },
+        {
+          "id": "wording",
+          "text": "README wording on round count, seed status and saturation matches the data"
+        }
+      ],
+      "craft": []
+    },
+    "honesty.results-ledger": {
+      "v1": [
+        {
+          "id": "explained",
+          "text": "README explains why RESULTS.md has no rows"
+        },
+        {
+          "id": "recorded",
+          "text": "A score of record exists"
+        }
+      ],
+      "craft": []
+    },
+    "record.artifacts": {
+      "v1": [
+        {
+          "id": "complete",
+          "text": "A build and a panel file for every scored round"
+        },
+        {
+          "id": "partial-explained",
+          "text": "The partial panel file is explained"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "html-closed",
+          "text": "Every archived build ends in </html>",
+          "how": "code"
+        },
+        {
+          "id": "json-valid",
+          "text": "Every panel JSON parses",
+          "how": "code"
+        }
+      ]
+    },
+    "record.trajectory": {
+      "v1": [
+        {
+          "id": "rows",
+          "text": "A row for every round with score and notes"
+        },
+        {
+          "id": "projection",
+          "text": "Projection-vs-realized column present"
+        }
+      ],
+      "craft": []
+    },
+    "record.traceability": {
+      "v1": [
+        {
+          "id": "noted",
+          "text": "README says the commit hashes and evidence folders refer to the private working repo"
+        },
+        {
+          "id": "published",
+          "text": "Per-round screenshots and console logs published"
+        }
+      ],
+      "craft": []
+    },
+    "record.learnings": {
+      "v1": [
+        {
+          "id": "cited",
+          "text": "Each learning cites its source"
+        },
+        {
+          "id": "dated",
+          "text": "README notes that dated snapshots inside the run files are as of their date"
+        }
+      ],
+      "craft": []
+    },
+    "code.suite": {
+      "v1": [
+        {
+          "id": "assertions",
+          "text": "71 assertions with a world fingerprint"
+        },
+        {
+          "id": "automated",
+          "text": "Suite runs automatically on push"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "syntax",
+          "text": "suite.js passes node --check",
+          "how": "code"
+        },
+        {
+          "id": "green",
+          "text": "Suite reports 71/71 on a fresh page",
+          "how": "played"
+        }
+      ]
+    },
+    "code.feature-ledger": {
+      "v1": [
+        {
+          "id": "ledger",
+          "text": "Ledger with suite_covered and passes flags"
+        },
+        {
+          "id": "cited-passes",
+          "text": "Non-suite passes cite their evidence file"
+        }
+      ],
+      "craft": []
+    },
+    "code.game-build": {
+      "v1": [
+        {
+          "id": "parses",
+          "text": "Inline script parses"
+        },
+        {
+          "id": "sri",
+          "text": "CDN script pinned with an integrity hash"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "syntax",
+          "text": "Inline script passes node --check",
+          "how": "code"
+        }
+      ]
+    },
+    "code.ultra-script": {
+      "v1": [
+        {
+          "id": "header",
+          "text": "Header states it is reference only"
+        },
+        {
+          "id": "wrapped",
+          "text": "Header notes the body is a harness function body"
+        }
+      ],
+      "craft": []
+    },
+    "ops.ci": {
+      "v1": [
+        {
+          "id": "workflow",
+          "text": "A CI workflow runs on push and pull request"
+        },
+        {
+          "id": "suite-in-ci",
+          "text": "The suite runs in that workflow"
+        }
+      ],
+      "craft": []
+    },
+    "ops.hygiene": {
+      "v1": [
+        {
+          "id": "no-stray",
+          "text": "No placeholder in a populated folder"
+        },
+        {
+          "id": "ignores",
+          "text": "Ignores cover Jekyll output and OS files"
+        }
+      ],
+      "craft": []
+    },
+    "ops.privacy": {
+      "v1": [
+        {
+          "id": "clean",
+          "text": "No secrets or private paths in the tree"
+        }
+      ],
+      "craft": [],
+      "own": [
+        {
+          "id": "grep-clean",
+          "text": "Grep for keys, home paths and employer names is clean",
+          "how": "code"
+        }
+      ]
+    },
+    "ops.license-meta": {
+      "v1": [
+        {
+          "id": "license",
+          "text": "Licence file and README mention agree"
+        },
+        {
+          "id": "desc-match",
+          "text": "Repo description matches the README's round count"
+        }
+      ],
+      "craft": []
+    },
+    "ops.site-build": {
+      "v1": [
+        {
+          "id": "documented",
+          "text": "Cross-repo stylesheet dependency documented"
+        },
+        {
+          "id": "rendered",
+          "text": "Site render verified after this change"
+        }
+      ],
+      "craft": []
+    }
+  }
+}

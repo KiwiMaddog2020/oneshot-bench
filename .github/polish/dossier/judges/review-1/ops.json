@@ -1,0 +1,90 @@
+{
+  "snap": "review-1",
+  "area": "ops",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md",
+  "rows": [
+    {
+      "id": "ops.ci",
+      "quality": 30,
+      "vision": 0,
+      "why": "Polish craft 2.0, fit 4.0, weight 3. No .github/workflows at BASE; no lint or test config. The suite needs a real browser (game/tests/README.md:10-13). A benchmark that sells a deterministic suite would be expected to run it on push.",
+      "next": "Owner call: a headless workflow needs Playwright installed in CI (workflow, suite-in-ci).",
+      "confidence": "medium",
+      "evidence": [
+        "game/tests/README.md:10"
+      ],
+      "v1": {
+        "workflow": false,
+        "suite-in-ci": false
+      }
+    },
+    {
+      "id": "ops.hygiene",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 2. .gitignore has two entries (.gitignore:1-2) and does not cover the Jekyll build output of docs/ or OS files; runs/.gitkeep sits in a folder that already has files. Little effect on the goal.",
+      "next": "Remove runs/.gitkeep (no-stray) and extend .gitignore (ignores).",
+      "confidence": "medium",
+      "evidence": [
+        ".gitignore:1",
+        "runs/.gitkeep"
+      ],
+      "v1": {
+        "no-stray": false,
+        "ignores": false
+      }
+    },
+    {
+      "id": "ops.privacy",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 4. No secrets, home paths or employer references found by grep across the tree; the live server id is redacted (bin/ultra-round.js:34). The note carries a contact address on purpose (docs/index.md:19, marked allowlisted). Fits; the public contact is the owner's choice.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "bin/ultra-round.js:34",
+        "docs/index.md:19"
+      ],
+      "v1": {
+        "clean": true
+      },
+      "checks": {
+        "grep-clean": "pass"
+      }
+    },
+    {
+      "id": "ops.license-meta",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.0, weight 2. MIT LICENSE present (LICENSE:1-3) and named in the README (README.md:56-58); description, homepage and topics are set on GitHub. Fits.",
+      "next": "Description says ten rounds; README will say a seed plus ten rated rounds, which agrees (desc-match).",
+      "confidence": "medium",
+      "evidence": [
+        "LICENSE",
+        "README.md:56"
+      ],
+      "v1": {
+        "license": true,
+        "desc-match": false
+      }
+    },
+    {
+      "id": "ops.site-build",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 2. Jekyll config with standard plugins (docs/_config.yml:1-9) and a layout that pulls its stylesheet from the hub site (docs/_layouts/default.html:35-39), so the note depends on another repo. Not rendered in this pass. Fits; the cross-repo stylesheet is a deliberate shared design.",
+      "next": "Nothing in this pass touches docs/ (rendered stays unverified here).",
+      "confidence": "medium",
+      "evidence": [
+        "docs/_config.yml:1",
+        "docs/_layouts/default.html:35"
+      ],
+      "v1": {
+        "documented": true,
+        "rendered": false
+      }
+    }
+  ]
+}

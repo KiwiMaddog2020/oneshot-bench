@@ -1,0 +1,98 @@
+{
+  "snap": "review-1",
+  "area": "docs",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md",
+  "rows": [
+    {
+      "id": "docs.readme-first",
+      "quality": 68,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 6.5, weight 5. Clear what and why (README.md:3-6), two tracks (README.md:10-17), n=1 named (README.md:19-23). No result curve on the page, no limitations list, and 'The note explains' (README.md:22) points to the write-up without a link. Serves the benchmark goal partly: the reader gets 30 to 45.4 but not the curve, the status of the score, or the caveats in one place.",
+      "next": "Add the curve with sources (curve), a limitations section (limits) and a plain status line (status).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:3",
+        "README.md:19",
+        "README.md:22"
+      ],
+      "v1": {
+        "what-why": true,
+        "curve": false,
+        "limits": false,
+        "status": false
+      }
+    },
+    {
+      "id": "docs.layout-guide",
+      "quality": 70,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.0, weight 3. Layout list covers the spec, loop and learning files (README.md:43-54) but omits docs/ (the published note) and gives no reading order. A reviewer can find most files, but not where to start or where the published write-up lives in the tree.",
+      "next": "List docs/ and bin/ in Layout (all-paths) and add a reading order (order).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:43",
+        "docs/index.md"
+      ],
+      "v1": {
+        "all-paths": false,
+        "order": false
+      }
+    },
+    {
+      "id": "docs.run-instructions",
+      "quality": 73,
+      "vision": 0,
+      "why": "Polish craft 7.0, fit 7.5, weight 4. Serve and open commands exist (README.md:32-35, game/tests/README.md:8-19). The page needs network once for three.js from a CDN (game/index.html:273, game/tests/README.md:89-90) and the result is read by hand from the console; the README does not say either. Close to the goal: a stranger can run it in a browser, but may be surprised by the CDN fetch and the manual read-out.",
+      "next": "State prerequisites and the read-out in the README (prereqs).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:32",
+        "game/tests/README.md:8",
+        "game/index.html:273"
+      ],
+      "v1": {
+        "commands": true,
+        "prereqs": false
+      },
+      "checks": {
+        "suite-green": "na"
+      }
+    },
+    {
+      "id": "docs.writeup",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. Plain, careful prose that names n=1 (docs/index.md:36-41) and refuses to call 45.4 a result (docs/index.md:114-120). Title says ten rounds (docs/index.md:2) while the body says eleven rounds of revision reached 45.4 (docs/index.md:38,43); the data has a seed plus ten rated revision rounds (TRAJECTORY.md:9-19). The 5-9% vs 50-70% verification-cost figures (docs/index.md:73-76) have no link to their source file. Serves the goal well for a general reader; the round-count wording is the one place a careful reviewer would stop.",
+      "next": "Owner decision: the note is published and frozen for this pass; reword the round count (round-count) and add the source link (cost-source) on the site.",
+      "confidence": "medium",
+      "evidence": [
+        "docs/index.md:2",
+        "docs/index.md:43",
+        "docs/index.md:73",
+        "TRAJECTORY.md:19"
+      ],
+      "v1": {
+        "round-count": false,
+        "cost-source": false
+      }
+    },
+    {
+      "id": "docs.naming",
+      "quality": 58,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 6.0, weight 2. runs/.../round-N-panel.json holds the rating of the round N-1 build: round-1-panel.json has round_mps 30, the seed's score (runs/fable-5-ultra-2026-06-10/round-1-panel.json, TRAJECTORY.md:9). CAMPAIGN.md:18 calls the same thing 'round-11 rating, build = round-10 output'. Nothing in the README explains the offset. A reviewer who checks a score against its panel file will find an off-by-one with no key.",
+      "next": "Add the file key to the README (key); the files themselves stay as recorded.",
+      "confidence": "medium",
+      "evidence": [
+        "runs/fable-5-ultra-2026-06-10/round-1-panel.json",
+        "CAMPAIGN.md:18",
+        "TRAJECTORY.md:9"
+      ],
+      "v1": {
+        "key": false
+      }
+    }
+  ]
+}

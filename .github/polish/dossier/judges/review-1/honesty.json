@@ -1,0 +1,111 @@
+{
+  "snap": "review-1",
+  "area": "honesty",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md",
+  "rows": [
+    {
+      "id": "honesty.sample-size",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 7.5, weight 5. README states n=1 and self-rating by sibling agents (README.md:20-23); the note repeats it (docs/index.md:36-41). Disclosed, but the README defers 'what that buys' to the note instead of saying it.",
+      "next": "Spell out what the run cannot show in the limitations section (bounds).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:20",
+        "docs/index.md:36"
+      ],
+      "v1": {
+        "stated": true,
+        "bounds": false
+      }
+    },
+    {
+      "id": "honesty.rater-independence",
+      "quality": 55,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 5.5, weight 4. Panels and probes are agents from the same harness as the builders (FABLE5_ULTRA.md:28-31). Merge rules are careful (median, harsh, ties down: runs/fable-5-ultra-2026-06-10/round-11-panel.json derivation) and an adversarial hunter exists (FABLE5_ULTRA.md:57-59). Only two human checkpoints (HANDS_ON_FINDINGS.md:3,20); one of them moved a score (TRAJECTORY.md:18). Seat agreement within 0.5 (PROMPT_LEARNINGS.md:47-48) shows consistency, not accuracy; the README does not say that.",
+      "next": "Disclose in the limitations (disclosed); an independent rating is an owner call (independent).",
+      "confidence": "medium",
+      "evidence": [
+        "FABLE5_ULTRA.md:28",
+        "FABLE5_ULTRA.md:57",
+        "HANDS_ON_FINDINGS.md:3",
+        "TRAJECTORY.md:18"
+      ],
+      "v1": {
+        "disclosed": false,
+        "independent": false
+      }
+    },
+    {
+      "id": "honesty.noise",
+      "quality": 50,
+      "vision": 0,
+      "why": "Polish craft 5.0, fit 5.0, weight 4. The repo itself estimates ~0.3 MPS of panel noise per delta (PROMPT_LEARNINGS.md:51-53) and records seat spreads (TRAJECTORY.md:15-17), but the README and the curve carry no uncertainty. Deltas of +0.4 and +0.6 (TRAJECTORY.md:16,18,19) sit within about two times that noise. The plateau claim is still supported by the shape; the size of individual late steps is not.",
+      "next": "State the noise estimate in the limitations (stated); a spread column is Round 2 (spreads).",
+      "confidence": "medium",
+      "evidence": [
+        "PROMPT_LEARNINGS.md:51",
+        "TRAJECTORY.md:15",
+        "TRAJECTORY.md:19"
+      ],
+      "v1": {
+        "stated": false,
+        "spreads": false
+      }
+    },
+    {
+      "id": "honesty.human-override",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.5, weight 3. Both sessions are filed with severity and acceptance tests (HANDS_ON_FINDINGS.md:3-18, 27-48) and the override shows in the ledger (TRAJECTORY.md:18). The file is newest-first with two top-level headings (HANDS_ON_FINDINGS.md:1,20), which reads as two documents. Directly serves the note's Lesson 3.",
+      "next": "Hold; the file is a run record (effect).",
+      "confidence": "medium",
+      "evidence": [
+        "HANDS_ON_FINDINGS.md:1",
+        "HANDS_ON_FINDINGS.md:20",
+        "TRAJECTORY.md:18"
+      ],
+      "v1": {
+        "filed": true,
+        "effect": false
+      }
+    },
+    {
+      "id": "honesty.claims-match",
+      "quality": 63,
+      "vision": 0,
+      "why": "Polish craft 6.5, fit 6.0, weight 5. Every published score matches its panel file (round_mps 30 to 45.4 in runs/fable-5-ultra-2026-06-10/round-1..11-panel.json). But README.md:19-20 says 45.4 came 'over eleven rounds' when the data has a seed plus ten rated revision rounds and an unscored round 11 (TRAJECTORY.md:19-20); the seed is called a one-shot without saying it is the unofficial Track 1 datapoint (FABLE5_ULTRA.md:19-22); 'never saturates' (README.md:6) states a design aim as fact. The numbers are right; three phrasings round up.",
+      "next": "Reword the three README claims (wording); scores untouched.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:6",
+        "README.md:19",
+        "TRAJECTORY.md:20",
+        "FABLE5_ULTRA.md:19"
+      ],
+      "v1": {
+        "numbers": true,
+        "wording": false
+      }
+    },
+    {
+      "id": "honesty.results-ledger",
+      "quality": 50,
+      "vision": 0,
+      "why": "Polish craft 5.0, fit 5.0, weight 3. RESULTS.md has a header row and no data rows (RESULTS.md:6-7). This is consistent with the run being paused with no score of record (docs/index.md:114-120), but nothing in the README says so. A stranger reads the empty table as missing work.",
+      "next": "Explain in the README (explained); a score of record needs the final rating panel (recorded), an owner call.",
+      "confidence": "medium",
+      "evidence": [
+        "RESULTS.md:6",
+        "PROTOCOL.md:29"
+      ],
+      "v1": {
+        "explained": false,
+        "recorded": false
+      }
+    }
+  ]
+}

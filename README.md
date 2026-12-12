@@ -3,9 +3,15 @@
 A long-horizon coding benchmark. The question behind it: can a model one-shot a
 Minecraft clone, and how far can it climb when you let it iterate? Scores run on
 a single brutal scale (RUBRIC.md) where 100 is the actual game and a strong
-one-shot lands near 30, so the benchmark never saturates.
+one-shot lands near 30. The scale is designed so the benchmark does not
+saturate; that is a design aim, not yet tested across models.
 
-The write-up lives at **https://kiwimaddog2020.github.io/oneshot-bench/**.
+The write-up lives at **https://kiwimaddog2020.github.io/oneshot-bench/**
+(source: `docs/index.md`).
+
+**Status:** paused. The Track 2 run below stopped mid-way through a v3 harness
+rebuild. 45.4 is the last rated score, a waypoint, not a score of record, so
+RESULTS.md has no rows yet.
 
 ## Two tracks
 
@@ -17,10 +23,53 @@ The write-up lives at **https://kiwimaddog2020.github.io/oneshot-bench/**.
   FABLE5_ULTRA.md; the round-by-round curve is in TRAJECTORY.md.
 
 This repo is one Track 2 run, on Fable 5 (1M context): a seed one-shot at MPS 30
-climbing to 45.4 over eleven rounds, then paused mid-way through a v3 harness
-rebuild. The marathon is `n = 1` (one task, one model), self-rated by sibling
-agents with periodic human checkpoints that outrank them. The note explains what
-that buys and what it does not.
+climbing to 45.4 after ten rated rounds of revision, then paused mid-way through
+a v3 harness rebuild. The marathon is `n = 1` (one task, one model), self-rated
+by sibling agents with periodic human checkpoints that outrank them. The
+limitations below say what that buys and what it does not.
+
+## Results at a glance
+
+MPS per round, as recorded in TRAJECTORY.md:
+
+| Round | 0 (seed) | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MPS | 30 | 33 | 35 | 37.5 | 40 | 41.9 | 42.8 | 43.4 | 44.4 | 45.0 | 45.4 |
+
+Each number is the `round_mps` of a panel file in
+`runs/fable-5-ultra-2026-06-10/` (see "Reading the run record" below). Round 9
+includes a -0.5 human override after a hands-on session (HANDS_ON_FINDINGS.md).
+Round 11 was built (`runs/fable-5-ultra-2026-06-10/round-11.html`) but never
+rated. The gain per round falls from +3 to +0.4, which is the plateau the loop
+was built to detect.
+
+## Limitations
+
+Read every number above with these in mind.
+
+- **One run.** One task, one model, one trajectory. Nothing here is a
+  leaderboard, and the curve's shape may not hold for another task or model.
+- **Same-family raters.** The judge panels, probes and builders are agents in
+  the same harness (FABLE5_ULTRA.md, steps 2-4). Seats agreeing within half a
+  point (PROMPT_LEARNINGS.md) shows they are consistent, not that they are
+  right. Only two human play sessions checked their work, and the first found a
+  broken camera that nine rounds of agent checks had missed.
+- **Noise.** The run's own estimate is about 0.3 MPS of panel noise per delta
+  (PROMPT_LEARNINGS.md, planning-layer learnings). The late gains of +0.4 to
+  +0.6 are within about twice that noise, so single late steps are weak
+  evidence; the overall flattening is stronger.
+- **The seed is unofficial.** Round 0 was produced inside the orchestration by
+  a workflow agent, so it is an unofficial Track 1 datapoint
+  (FABLE5_ULTRA.md, "Seed"). No official Track 1 run is logged.
+- **No score of record.** The protocol reserves the final number for a fresh
+  rating-only panel that has not run. RESULTS.md is empty for that reason.
+- **Injected input.** Agents verified play through a test hook, not the real
+  mouse and keyboard path. The run's own estimate puts that blind spot at about
+  12 to 14 checklist points (CAMPAIGN.md, "Standing debts").
+- **References outside this repo.** The commit hashes in TRAJECTORY.md, and the
+  `runs/ultra/round-N/` evidence folders and `rubrics/` folder named in the loop
+  files, belong to the private working repository and are not published here.
+  The archived builds and panel files in `runs/` are the published record.
 
 ## What you can run, and what you cannot
 
@@ -35,23 +84,54 @@ that buys and what it does not.
   # -> {pass: 71, fail: 0, total: 71, world_hash: "911b6032", ms: ~6000}
   ```
 
+  You need desktop Chrome (or another Chromium browser) and a network
+  connection the first time, because the build loads three.js from a CDN
+  (`game/index.html`, line 273). Read the result in the developer console:
+  type `window.__suiteResult`, or look for the final `SUITE PASS x/y` line. Run
+  it on a fresh page only; the suite changes the world as it goes.
+
 - **The orchestration is not.** `bin/ultra-round.js` is the actual workflow
   script for one round, published as a reference so the loop shape is legible. It
   runs against a private multi-agent harness and a browser-preview MCP, so it is
   not a clone-and-run program. It is here as methodology, not as a tool.
 
+## Reading the run record
+
+- Build files: `runs/fable-5-ultra-2026-06-10/round-N.html` is the build at the
+  end of round N (`round-0-seed.html` is the seed). `game/index.html` is the
+  later v3 retrofit build, which has not been rated.
+- Panel files: `round-N-panel.json` holds the rating that produced the score of
+  the round N-1 build. So `round-1-panel.json` scores the seed (30) and
+  `round-11-panel.json` scores the round 10 build (45.4).
+  `round-10-panel-partial.json` is a rating saved when an earlier attempt at
+  that step stopped at the planner, before any build lanes ran;
+  `round-10-panel.json` is the complete record.
+- CAMPAIGN.md counts ratings, not builds, so its "round-11 rating" is the rating
+  of the round 10 build.
+- The loop files are dated records. A snapshot inside them, such as the
+  trajectory list at the end of PROMPT_LEARNINGS.md, is as of its date.
+
+Suggested first read: this README, the write-up, TRAJECTORY.md, then
+HANDS_ON_FINDINGS.md and RUBRIC.md.
+
 ## Layout
 
 - `PROMPT.md`, `RUBRIC.md`, `SCORECARD.md`, `PROTOCOL.md`: the frozen benchmark
   spec. Editing any of them starts a new results era.
+- `RESULTS.md`: the results ledger, one row per score of record (empty for now).
 - `FABLE5_ULTRA.md`: the Track 2 loop (rate, plan, build, verify, checkpoint).
-- `TRAJECTORY.md`: the eleven-round curve, one row per round.
+- `TRAJECTORY.md`: the round-by-round curve, one row per round.
 - `PROMPT_LEARNINGS.md`, `CAMPAIGN.md`, `HANDS_ON_FINDINGS.md`: what the marathon
   taught, the persistent plan, and the human play sessions that outranked the
   agents.
-- `game/`: the living single-file build. `game/tests/`: the deterministic suite.
+- `game/`: the living single-file build. `game/tests/`: the deterministic suite,
+  its feature ledger (`FEATURES.json`) and probe map (`PROBE_MAP.json`).
+- `bin/ultra-round.js`: the reference script for one round (not runnable here).
 - `runs/`: archived artifacts, one folder per run, kept verbatim including the
   broken rounds. On a benchmark, the failures are the data.
+- `docs/`: the source of the published write-up (GitHub Pages).
+- `.github/polish/`: a repository review (Polish rating and dossier); not part
+  of the benchmark.
 
 ## License
 

@@ -18,6 +18,11 @@ window.__suiteResult
 //  world_hash: "911b6032", ms: ~6000}
 ```
 
+Headless, from the repository root: `node game/tests/run-headless.cjs` serves
+`game/`, opens the same URL in headless Chromium (needs the `playwright`
+package and its Chromium), prints the result and exits 0 only when every
+assertion passes. CI runs it on every push and pull request.
+
 Console output is greppable: one `ERROR <id> <reason>` line per failure and a
 final `SUITE PASS|FAIL x/y` line. The suite auto-runs on load;
 `window.__suite.run()` re-runs it (only on a FRESH page, assertions assume a

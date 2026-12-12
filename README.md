@@ -19,8 +19,9 @@ RESULTS.md has no rows yet.
   tools, no fixes. Sudden death: attempt-1 is the score of record. Measures raw
   single-response capability, cross-model and cross-year.
 - **Track 2, ultra.** The same scale, but the model iterates under
-  orchestration round after round until it stops improving. Loop rules are in
-  FABLE5_ULTRA.md; the round-by-round curve is in TRAJECTORY.md.
+  orchestration round after round until it stops improving. The loop changed
+  twice during the run; LOOP.md points to the text of each version. The
+  round-by-round curve is in TRAJECTORY.md.
 
 This repo is one Track 2 run, on Fable 5 (1M context): a seed one-shot at MPS 30
 climbing to 45.4 after ten rated rounds of revision, then paused mid-way through
@@ -57,7 +58,9 @@ Read every number above with these in mind.
 - **Noise.** The run's own estimate is about 0.3 MPS of panel noise per delta
   (PROMPT_LEARNINGS.md, planning-layer learnings). The late gains of +0.4 to
   +0.6 are within about twice that noise, so single late steps are weak
-  evidence; the overall flattening is stronger.
+  evidence; the overall flattening is stronger. NOISE.md lists how far the five
+  judge seats spread in each paneled round (median standard deviation 0.52
+  MPS, largest 2.42 on the seed).
 - **The seed is unofficial.** Round 0 was produced inside the orchestration by
   a workflow agent, so it is an unofficial Track 1 datapoint
   (FABLE5_ULTRA.md, "Seed"). No official Track 1 run is logged.
@@ -84,7 +87,21 @@ Read every number above with these in mind.
   # -> {pass: 71, fail: 0, total: 71, world_hash: "911b6032", ms: ~6000}
   ```
 
-  You need desktop Chrome (or another Chromium browser) and a network
+  Or headless, from the repository root, with Node 18 or newer and the
+  `playwright` package with its Chromium (not committed here; install them
+  where you run it):
+
+  ```bash
+  node game/tests/run-headless.cjs   # exits 0 only when every assertion passes
+  ```
+
+  CI runs that command on every push and pull request
+  (`.github/workflows/checks.yml`), along with `bin/check-records.py`, which
+  checks that the JSON parses, that the frozen spec and run files match
+  `SHA256SUMS`, that NOISE.md is current, and that every TRAJECTORY.md score
+  matches its panel file.
+
+  For the manual route you need desktop Chrome (or another Chromium browser) and a network
   connection the first time, because the build loads three.js from a CDN
   (`game/index.html`, line 273). Read the result in the developer console:
   type `window.__suiteResult`, or look for the final `SUITE PASS x/y` line. Run
@@ -118,16 +135,22 @@ HANDS_ON_FINDINGS.md and RUBRIC.md.
 ## Layout
 
 - `PROMPT.md`, `RUBRIC.md`, `SCORECARD.md`, `PROTOCOL.md`: the frozen benchmark
-  spec. Editing any of them starts a new results era.
+  spec. Editing any of them starts a new results era. `SHA256SUMS` publishes
+  their hashes and those of every file in `runs/`.
 - `RESULTS.md`: the results ledger, one row per score of record (empty for now).
 - `FABLE5_ULTRA.md`: the Track 2 loop (rate, plan, build, verify, checkpoint).
-- `TRAJECTORY.md`: the round-by-round curve, one row per round.
+  `LOOP.md`: an index to the v1, v2 and v3 loop rules across the run files.
+- `TRAJECTORY.md`: the round-by-round curve, one row per round. `NOISE.md`:
+  the judge-seat spread behind each paneled score (generated).
 - `PROMPT_LEARNINGS.md`, `CAMPAIGN.md`, `HANDS_ON_FINDINGS.md`: what the marathon
   taught, the persistent plan, and the human play sessions that outranked the
   agents.
 - `game/`: the living single-file build. `game/tests/`: the deterministic suite,
   its feature ledger (`FEATURES.json`) and probe map (`PROBE_MAP.json`).
 - `bin/ultra-round.js`: the reference script for one round (not runnable here).
+  `bin/seat-spread.py` writes NOISE.md; `bin/check-records.py` runs the record
+  checks. `game/tests/run-headless.cjs` runs the suite in headless Chromium.
+- `.github/workflows/checks.yml`: CI for the record checks and the suite.
 - `runs/`: archived artifacts, one folder per run, kept verbatim including the
   broken rounds. On a benchmark, the failures are the data.
 - `docs/`: the source of the published write-up (GitHub Pages).

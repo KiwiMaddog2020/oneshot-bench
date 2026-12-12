@@ -105,8 +105,8 @@ Read every number above with these in mind.
   `SHA256SUMS`, that NOISE.md and the curve are current, and that every
   TRAJECTORY.md score matches its panel file.
 
-  For the manual route you need desktop Chrome (or another Chromium browser) and a network
-  connection the first time, because the build loads three.js from a CDN
+  For the manual route you need desktop Chrome (or another Chromium
+  browser) and a network connection the first time, because the build loads three.js from a CDN
   (`game/index.html`, line 273). Read the result in the developer console:
   type `window.__suiteResult`, or look for the final `SUITE PASS x/y` line. Run
   it on a fresh page only; the suite changes the world as it goes.
@@ -154,7 +154,8 @@ HANDS_ON_FINDINGS.md and RUBRIC.md.
   its feature ledger (`FEATURES.json`) and probe map (`PROBE_MAP.json`).
 - `bin/ultra-round.js`: the reference script for one round (not runnable here).
   `bin/seat-spread.py` writes NOISE.md and the curve; `bin/check-records.py`
-  runs the record checks. `game/tests/run-headless.cjs` runs the suite in headless Chromium.
+  runs the record checks. `game/tests/run-headless.cjs` runs the suite in
+  headless Chromium.
 - `.github/workflows/checks.yml`: CI for the record checks and the suite.
 - `runs/`: archived artifacts, one folder per run, kept verbatim including the
   broken rounds. On a benchmark, the failures are the data.

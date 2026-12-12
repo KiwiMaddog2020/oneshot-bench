@@ -1,0 +1,42 @@
+{
+  "about": "What the showcase site shows for this project. Edit here; the showcase copies this file and builds its card from it. See docs/MANIFEST.md in the showcase repo.",
+  "id": "oneshot",
+  "name": "oneshot-bench",
+  "kind": "Long-horizon agent benchmark · public",
+  "pitch": "How far can a model climb when it iterates on one game, round after round?",
+  "points": [
+    "A frozen prompt and a rubric where 100 is the real game, so the scale never runs out of room.",
+    "One run climbed from a one-shot 30 to 45.4.",
+    "A deterministic suite of 71 checks runs in about six seconds, with no model in the loop."
+  ],
+  "live": null,
+  "read": {
+    "label": "Write-up",
+    "url": "https://kiwimaddog2020.github.io/oneshot-bench/"
+  },
+  "repo": {
+    "url": "https://github.com/KiwiMaddog2020/oneshot-bench",
+    "public": true
+  },
+  "code": {
+    "fn": "the rating step",
+    "path": "bin/ultra-round.js",
+    "lines": "205-221",
+    "why": "Every third round a full five-seat panel, otherwise a delta judge and a regression hunter."
+  },
+  "media": {
+    "kind": "pair",
+    "label": "Rounds",
+    "title": "Same world seed, round 0 and round 10",
+    "caption": "The model's game at the one-shot and after ten rounds.",
+    "from": "runs/fable-5-ultra-2026-06-10/round-0-seed.html, round-10.html",
+    "alt": [
+      "Round 0 of the game: a sandy beach by the sea, no grass, plain toolbar.",
+      "Round 10 on the same seed: grass, plants, a health bar and a full toolbar."
+    ],
+    "tags": [
+      "Round 0",
+      "Round 10"
+    ]
+  }
+}

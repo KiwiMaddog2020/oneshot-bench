@@ -105,11 +105,11 @@ Read every number above with these in mind.
   `SHA256SUMS`, that NOISE.md and the curve are current, and that every
   TRAJECTORY.md score matches its panel file.
 
-  For the manual route you need desktop Chrome (or another Chromium
-  browser) and a network connection the first time, because the build loads three.js from a CDN
-  (`game/index.html`, line 273). Read the result in the developer console:
-  type `window.__suiteResult`, or look for the final `SUITE PASS x/y` line. Run
-  it on a fresh page only; the suite changes the world as it goes.
+  For the manual route you need desktop Chrome (or another Chromium browser)
+  and a network connection the first time, because the build loads three.js
+  from a CDN (`game/index.html`, line 273). Read the result in the developer
+  console: type `window.__suiteResult`, or look for the final `SUITE PASS x/y`
+  line. Run it on a fresh page only; the suite changes the world as it goes.
 
 - **The orchestration is not.** `bin/ultra-round.js` is the actual workflow
   script for one round, published as a reference so the loop shape is legible. It

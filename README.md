@@ -102,8 +102,8 @@ Read every number above with these in mind.
   CI runs that command on every push and pull request
   (`.github/workflows/checks.yml`), along with `bin/check-records.py`, which
   checks that the JSON parses, that the frozen spec and run files match
-  `SHA256SUMS`, that NOISE.md and the curve are current, and that every TRAJECTORY.md score
-  matches its panel file.
+  `SHA256SUMS`, that NOISE.md and the curve are current, and that every
+  TRAJECTORY.md score matches its panel file.
 
   For the manual route you need desktop Chrome (or another Chromium browser) and a network
   connection the first time, because the build loads three.js from a CDN
@@ -153,8 +153,8 @@ HANDS_ON_FINDINGS.md and RUBRIC.md.
 - `game/`: the living single-file build. `game/tests/`: the deterministic suite,
   its feature ledger (`FEATURES.json`) and probe map (`PROBE_MAP.json`).
 - `bin/ultra-round.js`: the reference script for one round (not runnable here).
-  `bin/seat-spread.py` writes NOISE.md and the curve; `bin/check-records.py` runs the record
-  checks. `game/tests/run-headless.cjs` runs the suite in headless Chromium.
+  `bin/seat-spread.py` writes NOISE.md and the curve; `bin/check-records.py`
+  runs the record checks. `game/tests/run-headless.cjs` runs the suite in headless Chromium.
 - `.github/workflows/checks.yml`: CI for the record checks and the suite.
 - `runs/`: archived artifacts, one folder per run, kept verbatim including the
   broken rounds. On a benchmark, the failures are the data.

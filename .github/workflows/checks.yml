@@ -15,9 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: JSON, checksums, NOISE.md, trajectory vs panels
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: JSON, checksums, generated files, trajectory vs panels, links
         run: python3 -I bin/check-records.py
+      - name: Lint the Python scripts
+        run: |
+          pipx run --spec ruff==0.16.9 ruff check --isolated bin/
+          pipx run --spec ruff==0.16.9 ruff format --isolated --check bin/
       - name: Scripts parse
         run: |
           node --check game/tests/suite.js
@@ -28,8 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
       - name: Install Playwright and Chromium (CI only, nothing committed)

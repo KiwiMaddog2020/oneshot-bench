@@ -59,15 +59,18 @@ def check_noise() -> list[str]:
         [sys.executable, "-I", str(ROOT / "bin" / "seat-spread.py"), "--check"],
         capture_output=True,
         text=True,
+        check=False,
     )
-    return [] if proc.returncode == 0 else [proc.stderr.strip() or "NOISE.md check failed"]
+    return (
+        [] if proc.returncode == 0 else [proc.stderr.strip() or "NOISE.md check failed"]
+    )
 
 
 def check_trajectory() -> list[str]:
     bad = []
     seen = 0
     text = (ROOT / "TRAJECTORY.md").read_text(encoding="utf-8")
-    for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|", text, re.M):
+    for m in re.finditer(r"^\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|", text, re.MULTILINE):
         rnd, mps = int(m.group(1)), float(m.group(2))
         panel = RUN_DIR / f"round-{rnd + 1}-panel.json"
         if not panel.exists():
@@ -96,7 +99,7 @@ def slug(heading: str) -> str:
 
 def anchors(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8")
-    return {slug(m.group(1)) for m in re.finditer(r"^#+\s+(.+)$", text, re.M)}
+    return {slug(m.group(1)) for m in re.finditer(r"^#+\s+(.+)$", text, re.MULTILINE)}
 
 
 def check_links() -> list[str]:

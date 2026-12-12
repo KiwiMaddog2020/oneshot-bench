@@ -99,8 +99,10 @@ def render(table: list[dict]) -> str:
     worst = table[sds.index(max(sds))]["file"]
     lines += [
         "",
-        f"Median seat SD across the {len(table)} paneled rounds: "
-        f"{statistics.median(sds):.2f} MPS. Largest: {max(sds):.2f} (`{worst}`).",
+        (
+            f"Median seat SD across the {len(table)} paneled rounds: "
+            f"{statistics.median(sds):.2f} MPS. Largest: {max(sds):.2f} (`{worst}`)."
+        ),
         "",
         "The merged 45 in `round-10-panel.json` includes the -0.5 human",
         "override recorded in TRAJECTORY.md round 9; the seats were not",
@@ -132,12 +134,16 @@ def render_svg(merged: dict[int, float], table: list[dict]) -> str:
         return top + (y_hi - v) / (y_hi - y_lo) * (h - top - bottom)
 
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
-        f'width="{w}" height="{h}" role="img" font-family="sans-serif" font-size="12">',
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
+            f'width="{w}" height="{h}" role="img" font-family="sans-serif" font-size="12">'
+        ),
         "<title>MPS by build round, with the judge-seat range</title>",
         f'<rect width="{w}" height="{h}" fill="#ffffff"/>',
-        f'<text x="{left}" y="20" font-size="14" fill="#222">'
-        "MPS by build round (dot: merged score; bar: range of the five judge seats)</text>",
+        (
+            f'<text x="{left}" y="20" font-size="14" fill="#222">'
+            "MPS by build round (dot: merged score; bar: range of the five judge seats)</text>"
+        ),
     ]
     for v in range(int(y_lo), int(y_hi) + 1, 5):
         out.append(

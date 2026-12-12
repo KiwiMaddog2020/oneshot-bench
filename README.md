@@ -107,7 +107,8 @@ Read every number above with these in mind.
   that step stopped at the planner, before any build lanes ran;
   `round-10-panel.json` is the complete record.
 - CAMPAIGN.md counts ratings, not builds, so its "round-11 rating" is the rating
-  of the round 10 build.
+  of the round 10 build. The write-up's "eleven rounds" counts the same way:
+  eleven ratings, the seed's included, of which ten scored revised builds.
 - The loop files are dated records. A snapshot inside them, such as the
   trajectory list at the end of PROMPT_LEARNINGS.md, is as of its date.
 

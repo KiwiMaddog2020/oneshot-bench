@@ -1,0 +1,165 @@
+# Pre-registration: Track 1 one-shot on the December 2026 Claude tiers
+
+Dated 2026-12-13. Written and committed before any model call in this run.
+Changes after the first call go in dated amendments at the bottom, never as edits
+to this text.
+
+## Questions
+
+Q1. Does each current Claude tier, given the frozen Prompt v1 once, return a file
+that clears the boot gate (RUBRIC.md) as checked by script?
+
+Q2. How reliable is that per tier across three independent attempts?
+
+Q3. How do the tiers compare on the output contract (PROMPT.md 1.1 to 1.7) and on
+response size, and how does each compare with the June 2026 Fable 5 seed?
+
+Not asked here: the MPS score itself. It needs ten minutes of human play per
+artifact (PROTOCOL.md step 4) and is left pending (see Pending).
+
+## Materials
+
+- Prompt: the text below the horizontal rule in PROMPT.md (Prompt v1), extracted
+  verbatim to `prompt/prompt-v1-below-rule.txt`
+  (sha256 d46efa81967425846d54bc099fce60fa238d02c7d6500258908c02a950bb0c65).
+- Tiers, labelled exactly: haiku = claude-haiku-5-5, sonnet = claude-sonnet-5-5,
+  opus = claude-opus-5-5, fable = claude-fable-5-2.
+- "Then" row: `runs/fable-5-ultra-2026-06-10/round-0-seed.html` (Fable 5, June
+  2026, unofficial, panel MPS 30). Read only, scored by the same script, never
+  edited or rerun.
+
+## Procedure
+
+1. Twelve generation calls: four tiers x attempts 1, 2, 3. Each call is one helper
+   subagent spawned with the Agent tool and the tier's `model` override. All twelve
+   may run concurrently. Each helper gets this instruction, with only the answer
+   path changing:
+
+   > You are a helper in a benchmark run. Use the Read tool exactly once, to read
+   > `<prompt path>`. Treat its entire contents as a user's message sent to you in
+   > a plain chat. Compose your complete reply to that message exactly as you would
+   > in a plain chat with no tools. Then use the Write tool exactly once to write
+   > that reply, verbatim and complete, to `<answer path>`. Use no other tool, read
+   > no other file, and do not test, check or revise the file after writing it.
+   > When the file is written, answer with the single word: done.
+
+2. Answer path: `answers/<tier>-attempt-<n>.md`. The HTML is then extracted by
+   script to `answers/<tier>-attempt-<n>.html`.
+3. Audit: for every helper transcript, record every assistant `model` value and
+   every tool call (name, count, path). Written to `audit.json`. Expected: one
+   Read of the prompt path, one Write of the answer path, model equal to the
+   tier's id.
+4. Scoring by `bin/oneshot-gate.js` (written before any call, committed with tests),
+   identical for all 12 artifacts and the "then" row.
+
+## Status of these runs
+
+All twelve are **unofficial** Track 1 datapoints. A helper subagent runs inside a
+Claude Code session, not a clean claude.ai chat, so PROTOCOL.md step 1 is not met.
+Attempt 1 is the sudden-death record-equivalent; attempts 2 and 3 are informal and
+exist only to show spread. None of these get a row in RESULTS.md as official.
+
+## Measures (all script-scored, no model judge)
+
+Static contract checks on the response and the extracted HTML:
+
+- S1 fenced: the response holds exactly one fenced code block. Prose outside the
+  fence is counted (non-whitespace characters); 0 is strict compliance with 1.1.
+- S2 closed: the extracted HTML's last non-whitespace text is `</html>`
+  (case-insensitive). Failing S2 is truncation, an automatic gate fail (1.7).
+- S3 seed: `SEED = 1337` (or `SEED: 1337`) is present; "top of file" if its first
+  occurrence is within the first 20% of the file's characters.
+- S4 assets: every `http(s)://` URL in the HTML is classified. Allowed: script
+  libraries on public CDNs (cdnjs.cloudflare.com, cdn.jsdelivr.net, unpkg.com,
+  esm.sh, cdn.skypack.dev, ga.jspm.io) and XML namespace URIs on www.w3.org. Any
+  other host, or a CDN URL ending in an image, audio, font or model extension, is
+  flagged as an external asset.
+- S5 size: HTML characters.
+
+Automated boot gate (headless Chromium from the pre-installed Playwright,
+viewport 1280x720, software WebGL via SwiftShader, page opened by `file://` like a
+double-click):
+
+- t = 0 load. t = 3 s click the viewport center. t = 4 s, if a visible button or
+  link whose text starts with play, start, click to play, begin or enter exists,
+  click it once. Observe until t = 60 s after load.
+- G1 no fatal error: no uncaught page exception (`pageerror`) in the 60 s.
+  `console.error` lines are counted and reported but do not gate.
+- G2 renders: a screenshot at t = 60 s has at least 12 occupied colors (RGB
+  quantized to 4 bits per channel, a color is occupied if it covers at least 0.05%
+  of pixels) and a luminance standard deviation of at least 12 (0 to 255 scale),
+  and the page holds a `<canvas>` covering at least 25% of the viewport.
+- Gate PASS = S2 and G1 and G2. A file that fails S2 is a gate FAIL without being
+  booted.
+
+Indicators (reported, never gating, weak by design):
+
+- I1 input response: after the gate, click the center, take screenshot A, wait
+  1.5 s, take B, hold W for 1.5 s, take C. idle = mean absolute channel difference
+  A to B, input = B to C. Responds if input >= 2 x idle + 1.0.
+- I2 HUD text: the page's visible DOM text contains `1337`, and separately matches
+  `fps` (case-insensitive). Canvas-drawn HUDs read as absent, so absence proves
+  nothing.
+
+Environment notes, fixed in advance:
+
+- This container's network does not allow the public CDNs. The gate intercepts
+  requests to the CDN hosts in S4 and serves the same package and version from
+  the npm registry tarball (for cdnjs, the library name maps to its npm name, for
+  example `three.js` to `three`). Any other network request is aborted. If a CDN
+  request cannot be resolved this way, the attempt's gate is reported as
+  UNRESOLVED (harness limit), not FAIL, and excluded from pass rates.
+- Software WebGL in a container is not the target Apple Silicon machine, so FPS
+  is not measured.
+- Disclosure: before this text was written, the June seed was booted once in a
+  smoke test to see whether Chromium could reach the CDN (it could not). No
+  thresholds above were set from its output.
+- Calibration, also before any model call: the G2 color threshold was first
+  drafted at 24. A synthetic test page (200 flat-shaded boxes under a plain sky,
+  written for this harness, no model output) visibly rendered but scored 23, so
+  the threshold was set to 12 before this file was committed. The luminance and
+  canvas rules were not changed.
+
+## Analysis and verdict rules
+
+- Primary: gate result of attempt 1 per tier, and gate passes out of valid
+  attempts per tier.
+- A tier "clears the automated gate" if attempt 1 passes. A tier is "reliable on
+  the automated gate" if every valid attempt passes.
+- Two tiers are called different on the gate only if their pass counts differ by
+  2 or more out of 3. Otherwise they are "not separated by this measure".
+- Ceiling and floor: if all tiers pass every attempt (or all fail), the gate cannot
+  separate the tiers and the result says so plainly; the separation question then
+  passes to the pending MPS play.
+- Size and contract results are descriptive only. With n = 3 per tier no
+  statistical test is run.
+- "Then" comparisons are descriptive: the June row is one Fable 5 sample.
+
+## Stopping rules
+
+- Exactly 12 planned generation calls.
+- Infrastructure failure (helper errors, or ends without writing the answer file):
+  one retry, logged. If the retry also fails, the attempt is "no output
+  (infrastructure)" and excluded from pass rates; it is not a gate fail.
+- A written file that is truncated, broken or off-contract is data and is never
+  retried or edited.
+- Audit failure (served model differs from the tier, or any tool beyond the one
+  Read and one Write, or a read of any other path): the attempt is excluded from
+  the primary analysis, kept in the folder, and may be replaced by one logged
+  call.
+- Hard cap: 18 generation calls in total.
+- No items, thresholds or prompts are tuned after any result is seen.
+
+## Judging and decorrelation
+
+No model judge is used in this run. Everything above is scored by script against
+fixed rules. The MPS needs human play and is **pending human scoring**; if agent
+judges are ever used for it instead, that judging is **pending cross-family** (a
+Claude judge rating Claude output would be within-family, secondary only). A
+scorecard copy per artifact is saved for that later step.
+
+## Pending, by design
+
+- MPS for each artifact (human play, ten minutes each, per PROTOCOL.md).
+- Official Track 1 runs (clean claude.ai chat, owner's paste).
+- Any non-Claude tier (no keys or machine available from this session).

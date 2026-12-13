@@ -35,6 +35,15 @@ that buys and what it does not.
   # -> {pass: 71, fail: 0, total: 71, world_hash: "911b6032", ms: ~6000}
   ```
 
+  In a container that cannot reach the CDN, `node bin/run-suite.js` runs the
+  same suite headless with Playwright, serving three.js from the npm tarball of
+  the same version.
+
+- **The one-shot gate is scripted too.** `bin/oneshot-gate.js` checks a Track 1
+  response against the output contract and runs an automated boot gate in
+  headless Chromium (no model judge). Unit tests: `node --test bin/tests/*.test.js`.
+  It is a proxy for the boot gate, not a substitute for ten minutes of play.
+
 - **The orchestration is not.** `bin/ultra-round.js` is the actual workflow
   script for one round, published as a reference so the loop shape is legible. It
   runs against a private multi-agent harness and a browser-preview MCP, so it is

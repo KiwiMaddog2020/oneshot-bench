@@ -42,10 +42,10 @@ def audit_one(path, run_dir):
     if not first_user:
         return None
     prompt = first_text(first_user["message"]["content"])
-    m = re.search(re.escape(os.path.join(run_dir, "answers")) + r"/(\w+)-attempt-(\d+)\.md", prompt)
+    m = re.search(re.escape(os.path.join(run_dir, "answers")) + r"/(\w+)-attempt-(\d+)(r?)\.md", prompt)
     if not m:
         return None
-    tier, attempt = m.group(1), int(m.group(2))
+    tier, attempt, replacement = m.group(1), int(m.group(2)), m.group(3) == "r"
     answer_path = m.group(0)
     prompt_path = os.path.join(run_dir, "prompt", "prompt-v1-below-rule.txt")
     models, tools, out_tok, in_tok, stops = [], [], 0, 0, []
@@ -69,7 +69,9 @@ def audit_one(path, run_dir):
     expected_model = TIER_IDS.get(tier)
     reads = [t for t in tools if t["name"] == "Read"]
     writes = [t for t in tools if t["name"] == "Write"]
-    others = [t for t in tools if t["name"] not in ("Read", "Write")]
+    # SubagentHandback is the harness's return channel (PREREG amendment 1).
+    handbacks = [t for t in tools if t["name"] == "SubagentHandback"]
+    others = [t for t in tools if t["name"] not in ("Read", "Write", "SubagentHandback")]
     checks = {
         "model_matches_tier": uniq_models == [expected_model],
         "one_read_of_prompt": len(reads) == 1 and reads[0]["path"] == prompt_path,
@@ -79,10 +81,14 @@ def audit_one(path, run_dir):
     return {
         "tier": tier,
         "attempt": attempt,
+        "replacement": replacement,
+        "label": f"{tier}-attempt-{attempt}{'r' if replacement else ''}",
         "expected_model": expected_model,
         "served_models": uniq_models,
         "assistant_messages": len(models),
         "tool_calls": tools,
+        "handback_calls": len(handbacks),
+        "extra_tools": [t["name"] for t in others],
         "stop_reasons": stops,
         "output_tokens": out_tok,
         "input_tokens_incl_cache": in_tok,
@@ -112,7 +118,7 @@ def main():
             a = audit_one(os.path.join(tdir, name), run_dir)
             if a:
                 out.append(a)
-    out.sort(key=lambda a: (list(TIER_IDS).index(a["tier"]), a["attempt"], a["wall_seconds"] or 0))
+    out.sort(key=lambda a: (list(TIER_IDS).index(a["tier"]), a["attempt"], a["replacement"]))
     doc = {
         "run": os.path.basename(run_dir),
         "audited_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -125,7 +131,7 @@ def main():
     }
     print(write_once(os.path.join(run_dir, "audit.json"), json.dumps(doc, indent=2) + "\n"))
     for a in out:
-        print(a["tier"], a["attempt"], a["served_models"], [t["name"] for t in a["tool_calls"]], a["output_tokens"], a["wall_seconds"], "PASS" if a["audit_pass"] else "FAIL " + str(a["checks"]))
+        print(a["label"], a["served_models"], [t["name"] for t in a["tool_calls"]], a["output_tokens"], a["wall_seconds"], "PASS" if a["audit_pass"] else "FAIL " + str(a["checks"]))
 
 
 if __name__ == "__main__":

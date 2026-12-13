@@ -163,3 +163,21 @@ scorecard copy per artifact is saved for that later step.
 - MPS for each artifact (human play, ten minutes each, per PROTOCOL.md).
 - Official Track 1 runs (clean claude.ai chat, owner's paste).
 - Any non-Claude tier (no keys or machine available from this session).
+
+## Amendment 1 (2026-12-13, after the first calls)
+
+- haiku attempt 3 made one tool call beyond its Read and Write: an unrequested
+  `interrupt_session` call, which the session's permission classifier denied, so
+  it had no effect. Its transcript shows the Read and Write came first. Under the
+  audit-failure rule above, attempt 3 is excluded from the primary analysis and
+  kept in the folder. One logged replacement call was made, writing to
+  `answers/haiku-attempt-3r.md` with the same instruction. Its gate result
+  stands in for attempt 3 in the per-tier counts if its own audit passes. The
+  excluded file is still gated and reported, marked excluded.
+- Every helper transcript ends with a `SubagentHandback` tool call. This is the
+  subagent harness's channel for returning the final reply ("done") to the
+  parent session, not a tool the instruction could withhold. The audit records
+  it separately and does not count it as an extra tool. Any other tool call
+  still fails the audit. This clarifies how the existing rule is applied; it
+  does not change it after any score was seen (no artifact had been gated when
+  this was written).

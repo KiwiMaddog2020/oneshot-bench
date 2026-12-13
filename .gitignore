@@ -1,2 +1,3 @@
 .progress.json
 .claude/
+__pycache__/

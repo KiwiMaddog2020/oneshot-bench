@@ -98,6 +98,8 @@ def audit_one(path, run_dir):
         "input_tokens_incl_cache": in_tok,
         "wall_seconds": round((max(times) - min(times)).total_seconds(), 1) if times else None,
         "answer_exists": os.path.exists(answer_path),
+        "wrote_answer": any(t["path"] == answer_path for t in writes),
+        "api_error": next((first_text(r["message"]["content"])[:160] for r in rows if r.get("type") == "assistant" and r.get("isApiErrorMessage")), None),
         "checks": checks,
         "audit_pass": all(checks.values()),
         "transcript_sha256": hashlib.sha256(open(path, "rb").read()).hexdigest(),

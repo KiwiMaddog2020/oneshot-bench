@@ -192,3 +192,19 @@ scorecard copy per artifact is saved for that later step.
   return channel as amendment 1 and had no effect. It is flagged in
   `audit.json` (`misnamed_handback`), and RESULT.md reports haiku both with and
   without attempt 1 so the call does not decide any conclusion.
+
+## Amendment 3 (2026-12-13, after a usage-limit interruption, before any artifact from this run was gated)
+
+- At about 15:56 UTC the account hit its 5-hour usage limit (HTTP 429). Nine
+  helpers in flight failed before writing anything: sonnet, opus and fable,
+  attempts 1, 2 and 3. No answer file, partial or empty, was written for any of
+  them. Their transcripts are kept and listed in `audit.json` as failed calls.
+- These are infrastructure failures under the stopping rules. Each is re-asked
+  once, with the identical instruction, the same tier and the same answer path.
+  If a re-ask also fails, that attempt is "no output (infrastructure)" and is
+  excluded from pass rates.
+- Pacing: at most 4 helpers in flight at once, attempt 1 of each tier first. If
+  the limit is hit again, work stops with a status note in this folder; there
+  is no retry loop.
+- The haiku calls (attempts 1, 2, 3 and the 3r replacement) had all finished
+  before the interruption and are not re-asked.

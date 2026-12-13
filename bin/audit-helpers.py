@@ -70,8 +70,11 @@ def audit_one(path, run_dir):
     reads = [t for t in tools if t["name"] == "Read"]
     writes = [t for t in tools if t["name"] == "Write"]
     # SubagentHandback is the harness's return channel (PREREG amendment 1).
-    handbacks = [t for t in tools if t["name"] == "SubagentHandback"]
-    others = [t for t in tools if t["name"] not in ("Read", "Write", "SubagentHandback")]
+    # A misnamed hand-back (for example an mcp__ prefix) fails as "No such tool";
+    # PREREG amendment 2 counts it as a hand-back attempt and flags it.
+    handbacks = [t for t in tools if t["name"].endswith("SubagentHandback")]
+    misnamed = [t["name"] for t in handbacks if t["name"] != "SubagentHandback"]
+    others = [t for t in tools if t["name"] not in ("Read", "Write") and not t["name"].endswith("SubagentHandback")]
     checks = {
         "model_matches_tier": uniq_models == [expected_model],
         "one_read_of_prompt": len(reads) == 1 and reads[0]["path"] == prompt_path,
@@ -88,6 +91,7 @@ def audit_one(path, run_dir):
         "assistant_messages": len(models),
         "tool_calls": tools,
         "handback_calls": len(handbacks),
+        "misnamed_handback": misnamed,
         "extra_tools": [t["name"] for t in others],
         "stop_reasons": stops,
         "output_tokens": out_tok,

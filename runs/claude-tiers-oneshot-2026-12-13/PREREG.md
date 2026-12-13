@@ -181,3 +181,14 @@ scorecard copy per artifact is saved for that later step.
   still fails the audit. This clarifies how the existing rule is applied; it
   does not change it after any score was seen (no artifact had been gated when
   this was written).
+
+## Amendment 2 (2026-12-13, before any artifact from this run was gated)
+
+- haiku attempt 1, after its Read and Write, called a tool named
+  `mcp__claude-code-remote__SubagentHandback`. No such tool exists; the call
+  failed with "No such tool available" and did nothing. The helper then made
+  the normal `SubagentHandback` call. The audit classifies the failed call as a
+  misnamed hand-back attempt, not an extra tool, because it targets the same
+  return channel as amendment 1 and had no effect. It is flagged in
+  `audit.json` (`misnamed_handback`), and RESULT.md reports haiku both with and
+  without attempt 1 so the call does not decide any conclusion.

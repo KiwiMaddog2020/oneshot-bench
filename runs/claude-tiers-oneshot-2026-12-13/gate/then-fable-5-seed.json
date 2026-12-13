@@ -1,0 +1,105 @@
+{
+  "label": "then-fable-5-seed",
+  "input": "runs/fable-5-ultra-2026-06-10/seed-response-verbatim.md",
+  "rules": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "clickCenterAtMs": 3000,
+    "startButtonAtMs": 4000,
+    "earlyShotAtMs": 10000,
+    "observeMs": 60000,
+    "minOccupiedColors": 12,
+    "occupiedFraction": 0.0005,
+    "minLumaStd": 12,
+    "minCanvasFraction": 0.25,
+    "seedTopFraction": 0.2,
+    "i1WaitMs": 1500,
+    "i1Factor": 2,
+    "i1Offset": 1,
+    "startWords": [
+      "play",
+      "start",
+      "click to play",
+      "begin",
+      "enter"
+    ]
+  },
+  "date": "2026-12-13T15:33:02.390Z",
+  "response": {
+    "chars": 36922,
+    "sha256": "b5921d7c8c4372cfcb668ab98548b4670a204e35389606ecb92b6e379cfe3997"
+  },
+  "s1": {
+    "fenced": true,
+    "blockCount": 1,
+    "unterminated": true,
+    "proseChars": 0
+  },
+  "s2": {
+    "closed": true
+  },
+  "s3": {
+    "present": true,
+    "topOfFile": true,
+    "firstIndexFraction": 0.0024
+  },
+  "s4": {
+    "cdnScripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"
+    ],
+    "namespaces": [],
+    "externalAssets": []
+  },
+  "s5": {
+    "htmlChars": 36914,
+    "htmlSha256": "a58c4297aa9dddd4ed22aaab1ebcb7cc61ff223cca7ef67765ad023b90dd5125"
+  },
+  "browser": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "shim": [
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js",
+        "npm": "three@0.160.0",
+        "file": "build/three.min.js"
+      }
+    ],
+    "aborted": [],
+    "unresolved": [],
+    "startButton": {
+      "text": "click to play",
+      "x": 639.9921875,
+      "y": 555.5
+    },
+    "observedMs": 60250,
+    "pageErrorsInWindow": 0,
+    "canvasFraction": 1,
+    "i2": {
+      "has1337": true,
+      "hasFps": true
+    },
+    "stats60": {
+      "occupiedColors": 91,
+      "lumaStd": 26.97,
+      "lumaMean": 158.38
+    },
+    "i1": {
+      "idle": 0.825,
+      "input": 15.068,
+      "responds": true
+    }
+  },
+  "g1": {
+    "noFatalError": true
+  },
+  "g2": {
+    "renders": true
+  },
+  "gate": {
+    "result": "PASS",
+    "reason": null,
+    "booted": true
+  }
+}

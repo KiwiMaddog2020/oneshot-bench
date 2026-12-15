@@ -339,7 +339,7 @@ async function main(argv) {
   let htmlFile = input
   if (!isHtml) { htmlFile = path.join(outDir, label + '.html'); writeOnce(htmlFile, ex.html) }
   const report = {
-    label, input, rules: RULES, date: new Date().toISOString(),
+    label, input, rules: RULES, date: new Date().toISOString(), rmap: process.env.ONESHOT_RMAP === '1',
     response: isHtml ? null : { chars: text.length, sha256: crypto.createHash('sha256').update(text).digest('hex') },
     s1: { fenced: ex.fenced, blockCount: ex.blockCount, unterminated: ex.unterminated, proseChars: ex.proseChars },
     s2: { closed: isClosed(ex.html) },

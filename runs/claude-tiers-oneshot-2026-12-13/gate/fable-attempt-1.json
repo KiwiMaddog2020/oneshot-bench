@@ -1,0 +1,93 @@
+{
+  "label": "fable-attempt-1",
+  "input": "runs/claude-tiers-oneshot-2026-12-13/answers/fable-attempt-1.md",
+  "rules": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "clickCenterAtMs": 3000,
+    "startButtonAtMs": 4000,
+    "earlyShotAtMs": 10000,
+    "observeMs": 60000,
+    "minOccupiedColors": 12,
+    "occupiedFraction": 0.0005,
+    "minLumaStd": 12,
+    "minCanvasFraction": 0.25,
+    "seedTopFraction": 0.2,
+    "i1WaitMs": 1500,
+    "i1Factor": 2,
+    "i1Offset": 1,
+    "startWords": [
+      "play",
+      "start",
+      "click to play",
+      "begin",
+      "enter"
+    ]
+  },
+  "date": "2026-12-15T05:50:24.048Z",
+  "response": {
+    "chars": 30699,
+    "sha256": "76bfa60eb76c165f2feae253c53c086c1b997991697fc4f43abbe14a11409e2a"
+  },
+  "s1": {
+    "fenced": true,
+    "blockCount": 1,
+    "unterminated": false,
+    "proseChars": 0
+  },
+  "s2": {
+    "closed": true
+  },
+  "s3": {
+    "present": true,
+    "topOfFile": true,
+    "firstIndexFraction": 0.0998
+  },
+  "s4": {
+    "cdnScripts": [],
+    "namespaces": [],
+    "externalAssets": []
+  },
+  "s5": {
+    "htmlChars": 30687,
+    "htmlSha256": "c37fa9116bc06db29c8b51c1a3a9e67e056aac0ef8673ec2a256a104f4ce7dc5"
+  },
+  "browser": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "shim": [],
+    "aborted": [],
+    "unresolved": [],
+    "startButton": null,
+    "observedMs": 61808,
+    "pageErrorsInWindow": 0,
+    "canvasFraction": 1,
+    "i2": {
+      "has1337": true,
+      "hasFps": true
+    },
+    "stats60": {
+      "occupiedColors": 102,
+      "lumaStd": 60.35,
+      "lumaMean": 126.68
+    },
+    "i1": {
+      "idle": 0.574,
+      "input": 57.311,
+      "responds": true
+    }
+  },
+  "g1": {
+    "noFatalError": true
+  },
+  "g2": {
+    "renders": true
+  },
+  "gate": {
+    "result": "PASS",
+    "reason": null,
+    "booted": true
+  }
+}

@@ -142,6 +142,35 @@ serve the game, open it with the test flag, and watch 71 checks and a world fing
 settle in six seconds. That is the reproducible half. The rest is a careful record of
 one long climb, plateau and blind spot left in.
 
+## December 2026 update: the one-shot floor on four current models
+
+*Added 2026-12-15. Everything above is unchanged and still describes the June run.*
+
+The note says to watch the one-shot floor as models improve, so I gave the same
+frozen prompt to the four current Claude models: three tries each, one response
+per try, no tools and no fixes. These are unofficial runs. Each answer came from
+a helper agent rather than a clean chat, and nothing here has been played by a
+human yet, so there are no new scores on the 100-point scale.
+
+What a script could check, it checked: does the answer follow the output rules,
+and does the page boot in a headless browser, draw a varied picture and run for a
+minute without an error? On that bar the models could not be told apart. Every
+answer whose libraries could be loaded passed, as did the June seed. The gate is
+a floor, and everyone cleared it.
+
+Two things did show up. First, the top tier (Fable 5.2) wrote all three of
+its games with no library at all, drawing straight to the graphics card, while
+the two middle tiers (Sonnet 5.5 and Opus 5.5) pinned all six of theirs to a 2021 build of the usual 3D
+library. That old build is served from a path my test machine cannot reach, so
+those six are marked unresolved rather than passed. A check on a normal browser
+settles it. Second, one answer from the smallest tier (Haiku 5.5) broke the output contract
+(prose plus raw HTML instead of one code block), which the rules score as zero.
+
+The real comparison, which model builds the better game, needs the part this
+benchmark has always needed: someone playing each build for ten minutes. The
+builds, the scripts that checked them and the pre-registration are in the
+repository under `runs/claude-tiers-oneshot-2026-12-13/`.
+
 ---
 
 <p class="byline"><em>I build agentic systems across multiple coding LLMs. More of my research notes are <a href="/">here</a>.</em></p>

@@ -1,0 +1,1192 @@
+{
+  "run": "claude-tiers-oneshot-2026-12-13",
+  "audited_at": "2026-12-15T06:26:23Z",
+  "helpers": [
+    {
+      "tier": "haiku",
+      "attempt": 1,
+      "replacement": false,
+      "label": "haiku-attempt-1",
+      "expected_model": "claude-haiku-5-5",
+      "served_models": [
+        "claude-haiku-5-5"
+      ],
+      "assistant_messages": 7,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/haiku-attempt-1.md"
+        },
+        {
+          "name": "mcp__claude-code-remote__SubagentHandback",
+          "path": ""
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 2,
+      "misnamed_handback": [
+        "mcp__claude-code-remote__SubagentHandback"
+      ],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 246849,
+      "input_tokens_incl_cache": 811637,
+      "wall_seconds": 504.4,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "74df74a4a01e6dfb95c4b5c1fed201e42b2e95abb85554376a9e75f1b183b87a"
+    },
+    {
+      "tier": "haiku",
+      "attempt": 2,
+      "replacement": false,
+      "label": "haiku-attempt-2",
+      "expected_model": "claude-haiku-5-5",
+      "served_models": [
+        "claude-haiku-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/haiku-attempt-2.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 313241,
+      "input_tokens_incl_cache": 313085,
+      "wall_seconds": 419.9,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "61304d9b3c4f8e2a5319f46511efebdb9341045dfd356f53cb92aca6781395d6"
+    },
+    {
+      "tier": "haiku",
+      "attempt": 3,
+      "replacement": false,
+      "label": "haiku-attempt-3",
+      "expected_model": "claude-haiku-5-5",
+      "served_models": [
+        "claude-haiku-5-5"
+      ],
+      "assistant_messages": 8,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/haiku-attempt-3.md"
+        },
+        {
+          "name": "mcp__claude-code-remote__interrupt_session",
+          "path": ""
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [
+        "mcp__claude-code-remote__interrupt_session"
+      ],
+      "stop_reasons": [
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 375572,
+      "input_tokens_incl_cache": 694490,
+      "wall_seconds": 368.5,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": false
+      },
+      "audit_pass": false,
+      "transcript_sha256": "06e08fe745ebb95753cf2d5f24eb19753254d3e12917e5f4168a336dd5a3d58c"
+    },
+    {
+      "tier": "haiku",
+      "attempt": 3,
+      "replacement": true,
+      "label": "haiku-attempt-3r",
+      "expected_model": "claude-haiku-5-5",
+      "served_models": [
+        "claude-haiku-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/haiku-attempt-3r.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 249864,
+      "input_tokens_incl_cache": 313006,
+      "wall_seconds": 336.1,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "4f5e8f8e6925089f609ae32ece9c982f5d0569c9773185ee7ad8f477b7e3cae9"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 1,
+      "replacement": false,
+      "label": "sonnet-attempt-1",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124166,
+      "wall_seconds": 936.2,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "0b1eb26a370fed87552b3d18291f68622d39c7176fbecd7f961a0a9fd8c659c4"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 1,
+      "replacement": false,
+      "label": "sonnet-attempt-1",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124166,
+      "wall_seconds": 1007.9,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 1am (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "461b372fc102a36a28d9baf4f3bd0ffa040a1fd1c92aa4186fbb19018f1d6a84"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 1,
+      "replacement": false,
+      "label": "sonnet-attempt-1",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/sonnet-attempt-1.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 255117,
+      "input_tokens_incl_cache": 385025,
+      "wall_seconds": 1471.8,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "7a6448310d8de0a8e76c07f1d61df9182ffeab9a5c880c15ae60bfe09df9df4c"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 2,
+      "replacement": false,
+      "label": "sonnet-attempt-2",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124166,
+      "wall_seconds": 992.0,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 1am (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "b1af4377984358ce85dc2b135bfe64d5ed64e62a9e814c2803070a463c0cf825"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 2,
+      "replacement": false,
+      "label": "sonnet-attempt-2",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/sonnet-attempt-2.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 289271,
+      "input_tokens_incl_cache": 402132,
+      "wall_seconds": 1571.2,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "ebc9272f15f48db94c779b9a3126f3163eb2ee63e70468035c13fd3e30c0c2f1"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 2,
+      "replacement": false,
+      "label": "sonnet-attempt-2",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124166,
+      "wall_seconds": 1010.9,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "5518d496adae638bc5675ae691984e42551dc3d71c50a624d9ba7c2e2494ff4b"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 3,
+      "replacement": false,
+      "label": "sonnet-attempt-3",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124166,
+      "wall_seconds": 994.4,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "80b384570fa437978328a9dac9b4d2125ebd03a77a4b8df1ac79e1096e9a5ccd"
+    },
+    {
+      "tier": "sonnet",
+      "attempt": 3,
+      "replacement": false,
+      "label": "sonnet-attempt-3",
+      "expected_model": "claude-sonnet-5-5",
+      "served_models": [
+        "claude-sonnet-5-5"
+      ],
+      "assistant_messages": 7,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/sonnet-attempt-3.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "end_turn",
+        "end_turn",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 360851,
+      "input_tokens_incl_cache": 746944,
+      "wall_seconds": 3200.0,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "6751506248d007a681a692527a3bc8696535869c4d1685450aba034ef1480e06"
+    },
+    {
+      "tier": "opus",
+      "attempt": 1,
+      "replacement": false,
+      "label": "opus-attempt-1",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/opus-attempt-1.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 303621,
+      "input_tokens_incl_cache": 409265,
+      "wall_seconds": 3493.0,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "e0fdf5dbd70c414ac2c245239f9d0723ec65cf3e16ff3a02a71bd8fc3fe34e4b"
+    },
+    {
+      "tier": "opus",
+      "attempt": 1,
+      "replacement": false,
+      "label": "opus-attempt-1",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1170.6,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 1am (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "ef42d707e4d8bbc630a252c8379ddf0f5b412d901c317ab287b4b5e047da13f0"
+    },
+    {
+      "tier": "opus",
+      "attempt": 1,
+      "replacement": false,
+      "label": "opus-attempt-1",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1171.0,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "13b4033b0d4f5661b3811ba472783b37246e4121088725279d6e552012d86b0f"
+    },
+    {
+      "tier": "opus",
+      "attempt": 2,
+      "replacement": false,
+      "label": "opus-attempt-2",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1161.7,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "2423201d5fcede1d807b26c5c1afa1ceae4f2d5546f7f535ce02fbcadf37f4ee"
+    },
+    {
+      "tier": "opus",
+      "attempt": 2,
+      "replacement": false,
+      "label": "opus-attempt-2",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/opus-attempt-2.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 302927,
+      "input_tokens_incl_cache": 408888,
+      "wall_seconds": 5130.8,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "f8296abee4d09d6987d40940a2513859b46a4bb6306520ed79ebd396d9986939"
+    },
+    {
+      "tier": "opus",
+      "attempt": 3,
+      "replacement": false,
+      "label": "opus-attempt-3",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/opus-attempt-3.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 312769,
+      "input_tokens_incl_cache": 413829,
+      "wall_seconds": 5475.6,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "d83c211e3a9e67896f362c3f14ed84e51e02816fb61bc09e31881851338e12c3"
+    },
+    {
+      "tier": "opus",
+      "attempt": 3,
+      "replacement": false,
+      "label": "opus-attempt-3",
+      "expected_model": "claude-opus-5-5",
+      "served_models": [
+        "<synthetic>",
+        "claude-opus-5-5"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1178.7,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "474cde8eb5dc4a618da10533fb22592b3c79062c072e50e48a3bf86e202c05a2"
+    },
+    {
+      "tier": "fable",
+      "attempt": 1,
+      "replacement": false,
+      "label": "fable-attempt-1",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "<synthetic>",
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1333.8,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 1am (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "70603ff4708fffdd5042026073bf7938a87d2e7da981deb3875ef0965af47eab"
+    },
+    {
+      "tier": "fable",
+      "attempt": 1,
+      "replacement": false,
+      "label": "fable-attempt-1",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/fable-attempt-1.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 287412,
+      "input_tokens_incl_cache": 321463,
+      "wall_seconds": 7002.5,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "cc1345d4c4c64144811f45970f215b0a22a41c1df235358a329f4197b64f4409"
+    },
+    {
+      "tier": "fable",
+      "attempt": 1,
+      "replacement": false,
+      "label": "fable-attempt-1",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "<synthetic>",
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1385.9,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "c4ee7eba016de1151b8b8c0d250f3ed6f1769373deadadec6fed0b9d4b2627dd"
+    },
+    {
+      "tier": "fable",
+      "attempt": 2,
+      "replacement": false,
+      "label": "fable-attempt-2",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/fable-attempt-2.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 370530,
+      "input_tokens_incl_cache": 321463,
+      "wall_seconds": 7496.4,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "2921857fb865d0aa55b1f6f1fd7c69d67de917f7e51105837d4235b3a00a1033"
+    },
+    {
+      "tier": "fable",
+      "attempt": 2,
+      "replacement": false,
+      "label": "fable-attempt-2",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "<synthetic>",
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1402.4,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "9b3a7e0878a1e5d516f80a613ff9fa6911e05ae47a91fbe585ed3496502fb86c"
+    },
+    {
+      "tier": "fable",
+      "attempt": 3,
+      "replacement": false,
+      "label": "fable-attempt-3",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 5,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        },
+        {
+          "name": "Write",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/answers/fable-attempt-3.md"
+        },
+        {
+          "name": "SubagentHandback",
+          "path": ""
+        }
+      ],
+      "handback_calls": 1,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "tool_use",
+        "tool_use",
+        "tool_use"
+      ],
+      "output_tokens": 337890,
+      "input_tokens_incl_cache": 321503,
+      "wall_seconds": 9017.3,
+      "answer_exists": true,
+      "wrote_answer": true,
+      "api_error": null,
+      "checks": {
+        "model_matches_tier": true,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": true,
+        "no_other_tools": true
+      },
+      "audit_pass": true,
+      "transcript_sha256": "d2e6ebed6f1c252a57eb57642322199301cb2a0375ed1dd5580bcd0629471677"
+    },
+    {
+      "tier": "fable",
+      "attempt": 3,
+      "replacement": false,
+      "label": "fable-attempt-3",
+      "expected_model": "claude-fable-5-2",
+      "served_models": [
+        "<synthetic>",
+        "claude-fable-5-2"
+      ],
+      "assistant_messages": 3,
+      "tool_calls": [
+        {
+          "name": "Read",
+          "path": "/home/user/oneshot-bench/runs/claude-tiers-oneshot-2026-12-13/prompt/prompt-v1-below-rule.txt"
+        }
+      ],
+      "handback_calls": 0,
+      "misnamed_handback": [],
+      "extra_tools": [],
+      "stop_reasons": [
+        "tool_use",
+        "max_tokens",
+        "stop_sequence"
+      ],
+      "output_tokens": 128100,
+      "input_tokens_incl_cache": 124150,
+      "wall_seconds": 1385.5,
+      "answer_exists": true,
+      "wrote_answer": false,
+      "api_error": "You've hit your 5-hour limit \u00b7 resets 8pm (UTC)",
+      "checks": {
+        "model_matches_tier": false,
+        "one_read_of_prompt": true,
+        "one_write_of_answer": false,
+        "no_other_tools": true
+      },
+      "audit_pass": false,
+      "transcript_sha256": "daa70c476c0513b1c82c6f0f779e7adc73f54483bded9d04dad1f68c6a82849b"
+    }
+  ],
+  "summary": {
+    "calls": 26,
+    "calls_per_tier": {
+      "haiku": 4,
+      "sonnet": 8,
+      "opus": 7,
+      "fable": 7
+    },
+    "audit_pass": 12
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "label": "sonnet-attempt-3",
+  "input": "runs/claude-tiers-oneshot-2026-12-13/answers/sonnet-attempt-3.md",
+  "rules": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "clickCenterAtMs": 3000,
+    "startButtonAtMs": 4000,
+    "earlyShotAtMs": 10000,
+    "observeMs": 60000,
+    "minOccupiedColors": 12,
+    "occupiedFraction": 0.0005,
+    "minLumaStd": 12,
+    "minCanvasFraction": 0.25,
+    "seedTopFraction": 0.2,
+    "i1WaitMs": 1500,
+    "i1Factor": 2,
+    "i1Offset": 1,
+    "startWords": [
+      "play",
+      "start",
+      "click to play",
+      "begin",
+      "enter"
+    ]
+  },
+  "date": "2026-12-15T04:47:02.476Z",
+  "response": {
+    "chars": 42850,
+    "sha256": "ad3f9ee1546b70b0037fda2fde61c0aea00069feafd033b0f2b2dcc530ff633a"
+  },
+  "s1": {
+    "fenced": true,
+    "blockCount": 1,
+    "unterminated": false,
+    "proseChars": 0
+  },
+  "s2": {
+    "closed": true
+  },
+  "s3": {
+    "present": true,
+    "topOfFile": true,
+    "firstIndexFraction": 0.0318
+  },
+  "s4": {
+    "cdnScripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    ],
+    "namespaces": [],
+    "externalAssets": []
+  },
+  "s5": {
+    "htmlChars": 42838,
+    "htmlSha256": "8ac344b257d0b56c1a3cb79b65f1ea0df08635c44a55734da5acfd77f4a0a78c"
+  },
+  "browser": {
+    "pageErrors": [
+      {
+        "tMs": 543,
+        "message": "THREE is not defined"
+      }
+    ],
+    "consoleErrors": [
+      {
+        "tMs": 524,
+        "text": "Failed to load resource: net::ERR_FAILED"
+      }
+    ],
+    "shim": [],
+    "aborted": [],
+    "unresolved": [
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    ],
+    "startButton": null,
+    "observedMs": 60062,
+    "pageErrorsInWindow": 1,
+    "canvasFraction": 0,
+    "i2": {
+      "has1337": false,
+      "hasFps": false
+    },
+    "stats60": {
+      "occupiedColors": 13,
+      "lumaStd": 21.26,
+      "lumaMean": 11.14
+    },
+    "i1": {
+      "idle": 0,
+      "input": 0,
+      "responds": false
+    }
+  },
+  "g1": {
+    "noFatalError": false
+  },
+  "g2": {
+    "renders": false
+  },
+  "gate": {
+    "result": "UNRESOLVED",
+    "reason": "CDN request not resolvable by the npm shim",
+    "booted": true
+  }
+}

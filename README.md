@@ -112,6 +112,15 @@ Read every number above with these in mind.
   console: type `window.__suiteResult`, or look for the final `SUITE PASS x/y`
   line. Run it on a fresh page only; the suite changes the world as it goes.
 
+  In a container that cannot reach the CDN, `node bin/run-suite.js` runs the
+  same suite headless with Playwright, serving three.js from the npm tarball of
+  the same version.
+
+- **The one-shot gate is scripted too.** `bin/oneshot-gate.js` checks a Track 1
+  response against the output contract and runs an automated boot gate in
+  headless Chromium (no model judge). Unit tests: `node --test bin/tests/*.test.js`.
+  It is a proxy for the boot gate, not a substitute for ten minutes of play.
+
 - **The orchestration is not.** `bin/ultra-round.js` is the actual workflow
   script for one round, published as a reference so the loop shape is legible. It
   runs against a private multi-agent harness and a browser-preview MCP, so it is

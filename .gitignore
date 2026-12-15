@@ -9,3 +9,5 @@ docs/.sass-cache/
 # OS and editor files
 .DS_Store
 Thumbs.db
+
+__pycache__/

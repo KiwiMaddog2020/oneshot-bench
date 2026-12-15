@@ -1,0 +1,78 @@
+{
+  "snap": "review-3",
+  "area": "method",
+  "judge": "Polish rater, round 2",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_round2.md",
+  "rows": [
+    {
+      "id": "method.rubric",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.5, weight 5. Anchor bands (RUBRIC.md:15-28), an explicit checklist formula MPS = 10 + 30 x P/122 capped at 43 (RUBRIC.md:32-36) that matches SCORECARD.md's 37/33/15 items (counted), and evidence rules (RUBRIC.md:49-55). Above 43 the credit is judged interpolation with weights 'roughly' set (RUBRIC.md:40-47), and the +/-3 open-dimension modifier is subjective. Unchanged (frozen spec); its hash is now in SHA256SUMS. Fits the aim of a scale that does not saturate; the judged upper band is where most of this run's scores sit.",
+      "next": "Rubric v2 work: item-level criteria for the systems bands (upper-band). Frozen in v1 by design.",
+      "confidence": "high",
+      "evidence": [
+        "RUBRIC.md:15",
+        "RUBRIC.md:32",
+        "RUBRIC.md:40",
+        "SCORECARD.md:13"
+      ],
+      "v1": {
+        "formula": true,
+        "upper-band": false
+      }
+    },
+    {
+      "id": "method.prompt",
+      "quality": 88,
+      "vision": 0,
+      "why": "Polish craft 9.0, fit 8.5, weight 3. Frozen with a version rule (PROMPT.md:3-6) and a provenance note (PROMPT.md:8-13). Its SHA-256 is now published in SHA256SUMS with RUBRIC.md, SCORECARD.md and PROTOCOL.md, and CI fails if any of them changes (bin/check-records.py:43). git log shows PROMPT.md and RUBRIC.md unchanged since the initial commit. A second model's run can prove it used the same prompt text byte for byte.",
+      "next": "Hold.",
+      "confidence": "medium",
+      "evidence": [
+        "SHA256SUMS",
+        "bin/check-records.py:43",
+        "PROMPT.md:3"
+      ],
+      "v1": {
+        "frozen": true,
+        "checksum": true
+      }
+    },
+    {
+      "id": "method.protocol",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 4. Track 1 steps are concrete (PROTOCOL.md:9-24) and era rules are explicit (PROTOCOL.md:34-38). Track 1 scoring is one human for ten minutes (PROTOCOL.md:18-20) with no second rater, and no Track 1 run is logged yet (RESULTS.md:6-7). Unchanged (frozen spec). Fits the comparability goal on paper; untested until a second run exists.",
+      "next": "Owner decision for Protocol v2 (second-rater).",
+      "confidence": "medium",
+      "evidence": [
+        "PROTOCOL.md:9",
+        "PROTOCOL.md:34",
+        "RESULTS.md:6"
+      ],
+      "v1": {
+        "eras": true,
+        "second-rater": false
+      }
+    },
+    {
+      "id": "method.loop",
+      "quality": 83,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 8.5, weight 4. LOOP.md indexes the three loop versions with when each was in force and links to the text of record (LOOP.md:9-13): v1 at FABLE5_ULTRA.md:24-47, v2 at FABLE5_ULTRA.md:49-77, v3 at CAMPAIGN.md:94-110. It says the linked text wins on conflict (LOOP.md:5-6) and names two things a reader will not find: a Loop v3 section that TRAJECTORY.md:21 refers to, and a rubrics/ folder (LOOP.md:25-28). Its anchors are checked in CI (bin/check-records.py:105). The spec files themselves are unchanged, so the rules still live in three places. A reviewer can now find the rules in force at any round from one page.",
+      "next": "Hold.",
+      "confidence": "medium",
+      "evidence": [
+        "LOOP.md:9",
+        "LOOP.md:25",
+        "bin/check-records.py:105"
+      ],
+      "v1": {
+        "steps": true,
+        "one-place": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "snap": "review-2",
+  "area": "honesty",
+  "judge": "Polish rater, round 1",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench_postround.md",
+  "rows": [
+    {
+      "id": "honesty.sample-size",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. n=1 and self-rating on the first screen (README.md:25-29) and a limitations list that says what the run cannot show: one task, one model, curve may not transfer (README.md:50-51). The two bounding facts and their consequences are now stated where a reviewer reads first.",
+      "next": "Hold.",
+      "confidence": "high",
+      "evidence": [
+        "README.md:25",
+        "README.md:50",
+        "docs/index.md:36"
+      ],
+      "v1": {
+        "stated": true,
+        "bounds": true
+      }
+    },
+    {
+      "id": "honesty.rater-independence",
+      "quality": 60,
+      "vision": 0,
+      "why": "Polish craft 5.5, fit 6.5, weight 4. The rating design is unchanged: same-harness panels and probes (FABLE5_ULTRA.md:28-31), two human sessions (HANDS_ON_FINDINGS.md:3,20). The README now says so and why agreement is not accuracy (README.md:52-56). Disclosed, so a reader can discount correctly; the scores still rest on one family of raters.",
+      "next": "Owner call: one independent or human scorecard rating of a scored build (independent).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:52",
+        "FABLE5_ULTRA.md:28",
+        "HANDS_ON_FINDINGS.md:3"
+      ],
+      "v1": {
+        "disclosed": true,
+        "independent": false
+      }
+    },
+    {
+      "id": "honesty.noise",
+      "quality": 63,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 6.5, weight 4. The README states the run's own ~0.3 MPS noise estimate with its source and reads the late deltas against it (README.md:57-60). The curve still has no per-round spread, though seat spreads exist in TRAJECTORY.md:15-17. The plateau claim is now framed at the right strength; single steps still have no error bars.",
+      "next": "Add a per-round seat spread view in a new file (spreads).",
+      "confidence": "medium",
+      "evidence": [
+        "README.md:57",
+        "PROMPT_LEARNINGS.md:51",
+        "TRAJECTORY.md:15"
+      ],
+      "v1": {
+        "stated": true,
+        "spreads": false
+      }
+    },
+    {
+      "id": "honesty.human-override",
+      "quality": 80,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.5, weight 3. Both sessions are filed with severity and acceptance tests (HANDS_ON_FINDINGS.md:3-18, 27-48) and the override shows in the ledger (TRAJECTORY.md:18). The file is newest-first with two top-level headings (HANDS_ON_FINDINGS.md:1,20), which reads as two documents. Unchanged in this pass; the README now points to it (README.md:40-41). Directly serves the note's Lesson 3.",
+      "next": "Hold; the file is a run record (effect).",
+      "confidence": "medium",
+      "evidence": [
+        "HANDS_ON_FINDINGS.md:1",
+        "HANDS_ON_FINDINGS.md:20",
+        "TRAJECTORY.md:18",
+        "README.md:40"
+      ],
+      "v1": {
+        "filed": true,
+        "effect": false
+      }
+    },
+    {
+      "id": "honesty.claims-match",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 8.0, fit 7.5, weight 5. README now says ten rated rounds of revision and that round 11 was not rated (README.md:25-26, 42-43), calls the seed unofficial (README.md:61-63), and states non-saturation as a design aim (README.md:6-7). Scores still match the panel files. The published note still says 'Eleven rounds of revision reached 45.4' (docs/index.md:43); the README explains the count (README.md:109-111) but the note itself is unchanged. The README is exact; one sentence on the published page still rounds up.",
+      "next": "Owner call: reword docs/index.md:43 to ten rounds of revision (see docs.writeup round-count).",
+      "confidence": "high",
+      "evidence": [
+        "README.md:6",
+        "README.md:25",
+        "README.md:61",
+        "README.md:109",
+        "docs/index.md:43"
+      ],
+      "v1": {
+        "numbers": true,
+        "wording": true
+      }
+    },
+    {
+      "id": "honesty.results-ledger",
+      "quality": 65,
+      "vision": 0,
+      "why": "Polish craft 6.0, fit 7.0, weight 3. RESULTS.md is still empty (RESULTS.md:6-7); the README now says why on the first screen and in the limitations (README.md:12-14, 64-65) and describes the file in Layout (README.md:122). The empty table no longer reads as missing work; there is still no score of record.",
+      "next": "Owner call: run the rating-only panel for a score of record (recorded).",
+      "confidence": "medium",
+      "evidence": [
+        "RESULTS.md:6",
+        "README.md:12",
+        "README.md:64"
+      ],
+      "v1": {
+        "explained": true,
+        "recorded": false
+      }
+    }
+  ]
+}

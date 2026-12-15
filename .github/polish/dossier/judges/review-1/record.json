@@ -1,0 +1,82 @@
+{
+  "snap": "review-1",
+  "area": "record",
+  "judge": "Polish rater, round 0",
+  "model": "Claude",
+  "src": ".github/polish/POLISH_2026-12-12_oneshot-bench.md",
+  "rows": [
+    {
+      "id": "record.artifacts",
+      "quality": 85,
+      "vision": 0,
+      "why": "Polish craft 8.5, fit 8.5, weight 5. Every round's build is kept (runs/fable-5-ultra-2026-06-10/round-0-seed.html to round-11.html, all end in </html>, checked), every rating has a JSON panel with a written derivation (round-2-panel.json and others), and the seed response is kept verbatim (seed-response-verbatim.md). round-10-panel-partial.json has no explanation. Matches the 'failures are the data' aim (README.md:53-54).",
+      "next": "Explain the partial file in the README key (partial-explained).",
+      "confidence": "high",
+      "evidence": [
+        "runs/fable-5-ultra-2026-06-10/round-0-seed.html",
+        "runs/fable-5-ultra-2026-06-10/round-2-panel.json",
+        "runs/fable-5-ultra-2026-06-10/seed-response-verbatim.md",
+        "README.md:53"
+      ],
+      "v1": {
+        "complete": true,
+        "partial-explained": false
+      },
+      "checks": {
+        "html-closed": "pass",
+        "json-valid": "pass"
+      }
+    },
+    {
+      "id": "record.trajectory",
+      "quality": 78,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 8.0, weight 4. One row per round with lanes, commit and panel notes (TRAJECTORY.md:7-21). The projection-vs-realized column promised in FABLE5_ULTRA.md:62-64 and CAMPAIGN.md:82-83 is not there. Serves the curve claim directly.",
+      "next": "Run record; leave as is (projection).",
+      "confidence": "medium",
+      "evidence": [
+        "TRAJECTORY.md:7",
+        "FABLE5_ULTRA.md:62",
+        "CAMPAIGN.md:82"
+      ],
+      "v1": {
+        "rows": true,
+        "projection": false
+      }
+    },
+    {
+      "id": "record.traceability",
+      "quality": 53,
+      "vision": 0,
+      "why": "Polish craft 5.0, fit 5.5, weight 3. TRAJECTORY.md commit hashes (TRAJECTORY.md:9-21) do not exist in this repo: the GitHub commits API returns 'No commit found' for 4cf885f, 407e6bf and e0352e6. The evidence folder runs/ultra/round-N/ (FABLE5_ULTRA.md:26-27) and rubrics/ (CAMPAIGN.md:101-102) are not published. The record is internally consistent, but outside references dangle without a note.",
+      "next": "Note the dangling references in the README (noted); publishing evidence is an owner call (published).",
+      "confidence": "medium",
+      "evidence": [
+        "TRAJECTORY.md:9",
+        "FABLE5_ULTRA.md:26",
+        "CAMPAIGN.md:101"
+      ],
+      "v1": {
+        "noted": false,
+        "published": false
+      }
+    },
+    {
+      "id": "record.learnings",
+      "quality": 75,
+      "vision": 0,
+      "why": "Polish craft 7.5, fit 7.5, weight 3. Each learning cites where it was taught (PROMPT_LEARNINGS.md:18-39). Its trajectory snapshot stops at round 9 with 'r9 panel pending' (PROMPT_LEARNINGS.md:104-107). CAMPAIGN.md is dense planner shorthand (CAMPAIGN.md:26-46). Useful to a careful reader; the stale snapshot can confuse.",
+      "next": "Note in the README reading key that files are dated records (dated).",
+      "confidence": "medium",
+      "evidence": [
+        "PROMPT_LEARNINGS.md:18",
+        "PROMPT_LEARNINGS.md:104",
+        "CAMPAIGN.md:26"
+      ],
+      "v1": {
+        "cited": true,
+        "dated": false
+      }
+    }
+  ]
+}

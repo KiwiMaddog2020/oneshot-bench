@@ -1,3 +1,13 @@
 .progress.json
 .claude/
+
+# Local Jekyll build of docs/
+docs/_site/
+docs/.jekyll-cache/
+docs/.sass-cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+
 __pycache__/

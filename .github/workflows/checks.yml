@@ -1,0 +1,44 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  records:
+    name: record consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: JSON, checksums, generated files, trajectory vs panels, links
+        run: python3 -I bin/check-records.py
+      - name: Lint the Python scripts
+        run: |
+          pipx run --spec ruff==0.16.9 ruff check --isolated bin/
+          pipx run --spec ruff==0.16.9 ruff format --isolated --check bin/
+      - name: Scripts parse
+        run: |
+          node --check game/tests/suite.js
+          node --check game/tests/run-headless.cjs
+
+  suite:
+    name: game suite (headless Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Install Playwright and Chromium (CI only, nothing committed)
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.0
+          npx playwright install --with-deps chromium
+      - name: Run the 71-assertion suite
+        run: node game/tests/run-headless.cjs --timeout-ms 180000

@@ -1,0 +1,101 @@
+{
+  "label": "opus-attempt-3-rmap",
+  "input": "runs/claude-tiers-oneshot-2026-12-13/answers/opus-attempt-3.md",
+  "rules": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "clickCenterAtMs": 3000,
+    "startButtonAtMs": 4000,
+    "earlyShotAtMs": 10000,
+    "observeMs": 60000,
+    "minOccupiedColors": 12,
+    "occupiedFraction": 0.0005,
+    "minLumaStd": 12,
+    "minCanvasFraction": 0.25,
+    "seedTopFraction": 0.2,
+    "i1WaitMs": 1500,
+    "i1Factor": 2,
+    "i1Offset": 1,
+    "startWords": [
+      "play",
+      "start",
+      "click to play",
+      "begin",
+      "enter"
+    ]
+  },
+  "date": "2026-12-15T05:26:49.940Z",
+  "response": {
+    "chars": 48374,
+    "sha256": "a61d72893acef3bfa299d07d3d08c97bb4a80bb93a3a9c2acb724ffc7eb11589"
+  },
+  "s1": {
+    "fenced": true,
+    "blockCount": 1,
+    "unterminated": false,
+    "proseChars": 0
+  },
+  "s2": {
+    "closed": true
+  },
+  "s3": {
+    "present": true,
+    "topOfFile": true,
+    "firstIndexFraction": 0.0233
+  },
+  "s4": {
+    "cdnScripts": [
+      "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    ],
+    "namespaces": [],
+    "externalAssets": []
+  },
+  "s5": {
+    "htmlChars": 48362,
+    "htmlSha256": "3a5e7c08851593997f47a59df148333b5b63177d75dcfeee486142ed2f2a7077"
+  },
+  "browser": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "shim": [
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+        "npm": "three@0.128.0",
+        "file": "build/three.min.js"
+      }
+    ],
+    "aborted": [],
+    "unresolved": [],
+    "startButton": null,
+    "observedMs": 60883,
+    "pageErrorsInWindow": 0,
+    "canvasFraction": 1,
+    "i2": {
+      "has1337": true,
+      "hasFps": true
+    },
+    "stats60": {
+      "occupiedColors": 72,
+      "lumaStd": 73.56,
+      "lumaMean": 101.44
+    },
+    "i1": {
+      "idle": 0.103,
+      "input": 51.937,
+      "responds": true
+    }
+  },
+  "g1": {
+    "noFatalError": true
+  },
+  "g2": {
+    "renders": true
+  },
+  "gate": {
+    "result": "PASS",
+    "reason": null,
+    "booted": true
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "label": "sonnet-attempt-1",
+  "input": "runs/claude-tiers-oneshot-2026-12-15/answers/sonnet-attempt-1.md",
+  "rules": {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "clickCenterAtMs": 3000,
+    "startButtonAtMs": 4000,
+    "earlyShotAtMs": 10000,
+    "observeMs": 60000,
+    "minOccupiedColors": 12,
+    "occupiedFraction": 0.0005,
+    "minLumaStd": 12,
+    "minCanvasFraction": 0.25,
+    "seedTopFraction": 0.2,
+    "i1WaitMs": 1500,
+    "i1Factor": 2,
+    "i1Offset": 1,
+    "startWords": [
+      "play",
+      "start",
+      "click to play",
+      "begin",
+      "enter"
+    ]
+  },
+  "date": "2026-12-15T10:52:59.906Z",
+  "rmap": true,
+  "response": {
+    "chars": 34729,
+    "sha256": "4ac849ec343ecaef2ca9a02ee252e7280e7a6edea20429d11895535581b886d2"
+  },
+  "s1": {
+    "fenced": true,
+    "blockCount": 1,
+    "unterminated": false,
+    "proseChars": 0
+  },
+  "s2": {
+    "closed": true
+  },
+  "s3": {
+    "present": true,
+    "topOfFile": true,
+    "firstIndexFraction": 0.1019
+  },
+  "s4": {
+    "cdnScripts": [],
+    "namespaces": [],
+    "externalAssets": []
+  },
+  "s5": {
+    "htmlChars": 34717,
+    "htmlSha256": "d153b3acdc323c8868e844dd8142c4f8d8714e29ceacc5bb7e323209e0db79be"
+  },
+  "browser": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "shim": [],
+    "aborted": [],
+    "unresolved": [],
+    "startButton": null,
+    "observedMs": 64938,
+    "pageErrorsInWindow": 0,
+    "canvasFraction": 1,
+    "i2": {
+      "has1337": true,
+      "hasFps": true
+    },
+    "stats60": {
+      "occupiedColors": 51,
+      "lumaStd": 65.29,
+      "lumaMean": 143.6
+    },
+    "i1": {
+      "idle": 1.035,
+      "input": 13.252,
+      "responds": true
+    }
+  },
+  "g1": {
+    "noFatalError": true
+  },
+  "g2": {
+    "renders": true
+  },
+  "gate": {
+    "result": "PASS",
+    "reason": null,
+    "booted": true
+  }
+}

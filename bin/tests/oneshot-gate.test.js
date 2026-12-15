@@ -112,3 +112,15 @@ test('writeOnce refuses to overwrite a differing file', () => {
   assert.throws(() => g.writeOnce(f, 'b'), /refusing to overwrite/)
   assert.strictEqual(fs.readFileSync(f, 'utf8'), 'a')
 })
+
+test('cdnToNpm: r-series mapping only with ONESHOT_RMAP=1 and only up to r128', () => {
+  const u128 = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
+  const u160 = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js'
+  const prev = process.env.ONESHOT_RMAP
+  delete process.env.ONESHOT_RMAP
+  assert.strictEqual(g.cdnToNpm(u128).version, 'r128')
+  process.env.ONESHOT_RMAP = '1'
+  assert.strictEqual(g.cdnToNpm(u128).version, '0.128.0')
+  assert.strictEqual(g.cdnToNpm(u160).version, 'r160')
+  if (prev === undefined) delete process.env.ONESHOT_RMAP; else process.env.ONESHOT_RMAP = prev
+})

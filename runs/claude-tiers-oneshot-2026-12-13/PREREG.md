@@ -234,3 +234,18 @@ scorecard copy per artifact is saved for that later step.
   the paths exist. Per the pre-registered rule they stay UNRESOLVED (harness
   limit), excluded from pass rates, and are listed for a real-Chrome check. No
   version mapping is guessed.
+
+## Amendment 5 (2026-12-15, written after seeing that sonnet 1 and 2 are UNRESOLVED, before any secondary gate was run)
+
+- Primary results are unchanged: any answer whose CDN request the shim cannot
+  resolve stays UNRESOLVED and out of the primary pass rates.
+- Secondary analysis, declared now: cdnjs served three.js under `rNNN` version
+  folders up to r128 (the widely used `three.js/r128/three.min.js`), before
+  switching to semver folders. In a second gate pass, labelled `<label>-rmap`,
+  the shim maps cdnjs `three.js/rNNN/...` to npm `three@0.NNN.0` for NNN of at
+  most 128 only. Higher r-numbers (for example r160) stay unresolved, because no
+  such cdnjs folder is known. This pass runs on every answer that was UNRESOLVED
+  in the primary pass for that reason, with every other rule unchanged. RESULT.md
+  reports it as "secondary, CDN path existence not verified from this
+  container", never merged into the primary counts. The owner's real-Chrome
+  check settles it.

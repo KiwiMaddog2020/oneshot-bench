@@ -140,7 +140,12 @@ function cdnToNpm(u) {
   if (url.host === 'cdnjs.cloudflare.com') {
     const m = /^\/ajax\/libs\/([^/]+)\/([^/]+)\/(.+)$/.exec(p)
     if (!m) return null
-    return { name: CDNJS_NPM[m[1]] || m[1].toLowerCase(), version: m[2], file: m[3] }
+    let version = m[2]
+    // Secondary analysis only (PREREG amendment 5): cdnjs r-series folders up
+    // to r128 map to npm 0.NNN.0. Off unless ONESHOT_RMAP=1.
+    const r = /^r(\d+)$/.exec(version)
+    if (r && m[1] === 'three.js' && process.env.ONESHOT_RMAP === '1' && +r[1] <= 128) version = '0.' + r[1] + '.0'
+    return { name: CDNJS_NPM[m[1]] || m[1].toLowerCase(), version, file: m[3] }
   }
   let rest
   if (url.host === 'cdn.jsdelivr.net') {

@@ -208,3 +208,29 @@ scorecard copy per artifact is saved for that later step.
   is no retry loop.
 - The haiku calls (attempts 1, 2, 3 and the 3r replacement) had all finished
   before the interruption and are not re-asked.
+
+## Amendment 4 (2026-12-15, before any sonnet, opus or fable output exists)
+
+- The four amendment-3 re-asks (sonnet 1 and 2, opus 1, fable 1) hit the 5-hour
+  usage limit again on 2026-12-13 at about 21:25 UTC (HTTP 429) and wrote
+  nothing. Read literally, amendment 3 would now mark them "no output". But a
+  429 refusal happens before any generation, so it says nothing about the model
+  and no output from these tiers has been seen. Re-asking cannot select on
+  results. Rule from here: a call refused by the usage limit before it writes
+  anything does not use up an attempt. That attempt is asked again with the
+  identical instruction, tier and answer path once the owner's coordinator
+  resumes the run. No retry loop, and no self-scheduled restart.
+- Call cap: the 18-call cap counts calls that reached the model and returned a
+  completion. Usage-limit refusals before any output are logged in
+  `audit.json` and in RESULT.md's spend line, but do not count toward the cap.
+  Counted so far: haiku 1, 2, 3 and 3r = 4 (13 refused calls are reported
+  separately: 9 first asks and 4 re-asks). Remaining planned: sonnet 1 to 3, opus 1 to 3, fable 1 to 3 = 9, for 13
+  counted calls in total, within the cap.
+- Pacing per the coordinator: at most 2 helpers in flight, a pushed checkpoint
+  after each tier, and a clean stop with a status note if the limit hits again.
+- Two haiku answers (attempt 2, attempt 3r) load three.js from cdnjs with
+  `r128` and `r160` version paths. The npm shim cannot map those, and neither
+  this container nor the session's web fetch can reach cdnjs to confirm whether
+  the paths exist. Per the pre-registered rule they stay UNRESOLVED (harness
+  limit), excluded from pass rates, and are listed for a real-Chrome check. No
+  version mapping is guessed.
